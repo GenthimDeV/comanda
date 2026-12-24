@@ -2,6 +2,10 @@
 
 La noche de un restaurante inventado, vista desde arriba. Las mesas ocupadas están encendidas, la que espera de más se pone roja y la noche entera se puede mover hacia delante y hacia atrás.
 
+**Demo en línea:** <https://comanda-gdv.pages.dev>
+
+> La demo en línea funciona en el navegador, sin servidor ni base de datos. La versión completa, con Django y PostgreSQL, es la de este repositorio.
+
 ![La sala con una mesa que espera de más](docs/sala.webp)
 ![Reservar mesa sobre la misma sala](docs/reservas.webp)
 ![La cocina, con las comandas colgadas](docs/cocina.webp)
