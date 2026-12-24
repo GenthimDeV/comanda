@@ -4,6 +4,8 @@ La noche de un restaurante inventado, vista desde arriba. Las mesas ocupadas est
 
 **Demo en línea:** <https://gdv-comanda.pages.dev>
 
+Forma parte del [portfolio de GenthimDeV](https://gdv-portfolio.pages.dev).
+
 > La demo en línea funciona en el navegador, sin servidor ni base de datos. La versión completa, con Django y PostgreSQL, es la de este repositorio.
 
 ![La sala con una mesa que espera de más](docs/sala.webp)
