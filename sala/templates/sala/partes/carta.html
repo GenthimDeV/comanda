@@ -1,0 +1,9 @@
+<div class="dos">
+  <section><h1>Carta</h1>{% if c.aviso %}<p class="aviso" role="alert">{{ c.aviso }}</p>{% endif %}
+    <ul class="papel fichas">{% for p in c.platos %}<li class="{% if not p.en_carta %}retirado{% endif %}"><svg aria-hidden="true"><use href="#d-{{ p.dibujo }}"/></svg><div><strong>{{ p.nombre }}</strong><small>Lleva {{ p.lleva }}. Cuesta {{ p.coste }}, deja un {{ p.margen }}&nbsp;%.</small></div>
+      <span class="hay{% if p.quedan < 4 %} poco{% endif %}">{% if p.quedan == 0 %}No queda{% else %}Para {{ p.quedan }}{% endif %}</span>
+      <label><span class="oculto">Precio de {{ p.nombre }}</span><input name="precio" value="{{ p.precio }}" inputmode="decimal" hx-post="{% url 'plato' p.id %}" hx-trigger="change" hx-target="#carta">$</label>
+      <button hx-post="{% url 'plato' p.id %}" hx-vals='{"en_carta": "{% if p.en_carta %}0{% else %}1{% endif %}"}' hx-target="#carta" aria-label="{% if p.en_carta %}Quitar de la carta{% else %}Volver a la carta{% endif %}: {{ p.nombre }}">{% if p.en_carta %}Quitar{% else %}Volver{% endif %}</button></li>{% endfor %}</ul></section>
+  <aside class="papel"><h2>Despensa</h2><p>{% if c.bajos == 0 %}No falta nada.{% elif c.bajos == 1 %}Hay una cosa por reponer.{% else %}Hay {{ c.bajos }} cosas por reponer.{% endif %} Baja sola con cada comanda.</p>
+    <ul class="despensa">{% for i in c.despensa %}<li class="{% if i.bajo %}bajo{% endif %}"><span>{{ i.nombre }}</span><b>{{ i.raciones }}</b><i><u style="width:{{ i.nivel }}%"></u></i><button hx-post="{% url 'reponer' i.id %}" hx-target="#carta" aria-label="Reponer 10 raciones de {{ i.nombre }}">+10</button></li>{% endfor %}</ul></aside>
+</div>

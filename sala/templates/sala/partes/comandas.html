@@ -1,0 +1,8 @@
+<div hx-get="{% url 'cocina' %}?partida={{ k.partida }}" hx-trigger="every 5s" hx-target="#comandas" hx-disinherit="hx-trigger">
+  <nav class="partidas" aria-label="Partidas">{% for x in k.partidas %}<a href="{% url 'cocina' %}?partida={{ x.id }}" hx-get="{% url 'cocina' %}?partida={{ x.id }}" hx-target="#comandas" hx-push-url="true"{% if x.activa %} aria-current="true"{% endif %}>{{ x.nombre }}<b>{{ x.cuantas }}</b></a>{% endfor %}</nav>
+  {% if k.suma %}<p class="suma">En marcha: {% for x in k.suma %}<span>{{ x.veces }} {{ x.nombre }}</span>{% endfor %}</p>{% endif %}
+  {% if k.tickets %}<ul class="riel">{% for t in k.tickets %}<li class="ticket {{ t.nivel }}"><div class="cabeza"><strong>Mesa {{ t.mesa }}</strong><span>{{ t.minutos }} min</span></div>
+    <ul>{% for x in t.lineas %}<li>{% if x.lista %}<p class="ya"><svg aria-hidden="true"><use href="#d-{{ x.dibujo }}"/></svg><span>{{ x.nombre }}</span></p>{% else %}<button id="k{{ x.id }}" hx-post="{% url 'lista' x.id %}" hx-vals='{"partida": "{{ k.partida }}"}' hx-target="#comandas" aria-label="{{ x.nombre }}: marcar como listo"><svg aria-hidden="true"><use href="#d-{{ x.dibujo }}"/></svg><span>{{ x.nombre }}{% if x.nota %}<small>{{ x.nota }}</small>{% endif %}</span></button>{% endif %}</li>{% endfor %}</ul>
+    <p class="fin">{% if t.faltan == 0 %}Listo. Que lo lleven.{% elif t.nivel == "tarde" %}Va tarde{% elif t.nivel == "justo" %}Va justo{% else %}A tiempo{% endif %}</p></li>{% endfor %}</ul>
+  {% else %}<div class="papel solo"><h1>Nada al fuego</h1><p>Cuando una mesa mande su comanda, colgará aquí.</p></div>{% endif %}
+</div>

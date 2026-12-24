@@ -1,0 +1,6 @@
+<h1>{% if p.por_servir %}{{ p.por_servir }} {% if p.por_servir == 1 %}mesa tiene{% else %}mesas tienen{% endif %} platos por llevar{% elif p.tarde %}{{ p.tarde }} {% if p.tarde == 1 %}mesa espera{% else %}mesas esperan{% endif %} de más{% else %}Sala tranquila{% endif %}</h1>
+<ul class="mesas">
+  {% for t in p.mesas %}<li class="m{{ t.numero }}"><button id="t{{ t.numero }}" class="mesa {{ t.estado }}{% if t.elegida %} elegida{% endif %}{% if t.sillas > 4 %} larga{% endif %}" hx-get="{% url 'mesa' t.numero %}" hx-target="#mesa" hx-push-url="true" aria-pressed="{% if t.elegida %}true{% else %}false{% endif %}">
+    <span class="tablero">{% for d in t.platos %}<svg aria-hidden="true"><use href="#d-{{ d }}"/></svg>{% endfor %}<b>{{ t.numero }}</b></span>
+    <span class="rotulo">{{ t.etiqueta }}{% if t.gente %}<small>{{ t.gente }} de {{ t.sillas }}, {{ t.minutos }} min</small>{% else %}<small>{{ t.sillas }} sillas</small>{% endif %}</span></button></li>{% endfor %}
+</ul>

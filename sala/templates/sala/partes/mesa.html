@@ -1,0 +1,19 @@
+<div class="papel" data-mesa="{{ m.numero }}">
+  <a class="atras" href="#plano">Ver la sala</a>
+  <h2>Mesa {{ m.numero }}</h2>
+  {% if m.aviso %}<p class="aviso" role="alert">{{ m.aviso }}</p>{% endif %}
+  {% if not m.abierta %}
+    <p>Libre. ¿Cuántos son?</p><div class="gente">{% for n in m.opciones %}<button hx-post="{% url 'en_mesa' m.numero 'sentar' %}" hx-vals='{"gente": {{ n }}}' hx-target="#mesa" aria-label="Sentar a {{ n }}">{{ n }}</button>{% endfor %}</div>
+  {% else %}
+    <p>{{ m.gente }} {% if m.gente == 1 %}persona{% else %}personas{% endif %}, hace {{ m.minutos }} min.</p>
+    {% if m.resto %}<ul class="lineas">{% for x in m.resto %}<li id="l{{ x.id }}" class="{{ x.estado }}"><svg aria-hidden="true"><use href="#d-{{ x.dibujo }}"/></svg><span>{{ x.nombre }}{% if x.nota %}<small>{{ x.nota }}</small>{% endif %}</span>
+      {% if x.estado == "lista" %}<button class="lleva" hx-post="{% url 'en_linea' x.id 'servir' %}" hx-target="#mesa">Llevar</button>{% elif x.estado == "cocina" %}<em>{{ x.minutos }} min</em><button class="fuera" hx-post="{% url 'en_linea' x.id 'quitar' %}" hx-target="#mesa" hx-confirm="¿Quitar {{ x.nombre }} de la cocina?" aria-label="Quitar {{ x.nombre }}">Quitar</button>{% else %}<b>{{ x.precio }}</b>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    {% if m.apuntadas %}<h3>Sin mandar</h3><ul class="lineas">{% for x in m.apuntadas %}<li id="l{{ x.id }}"><svg aria-hidden="true"><use href="#d-{{ x.dibujo }}"/></svg><span>{{ x.nombre }}<input name="nota" value="{{ x.nota }}" placeholder="Añadir nota" aria-label="Nota para {{ x.nombre }}" maxlength="60" hx-post="{% url 'en_linea' x.id 'nota' %}" hx-trigger="change" hx-target="#mesa"></span><button class="fuera" hx-post="{% url 'en_linea' x.id 'quitar' %}" hx-target="#mesa" aria-label="Quitar {{ x.nombre }}">Quitar</button></li>{% endfor %}</ul>
+      <button class="boton" hx-post="{% url 'en_mesa' m.numero 'mandar' %}" hx-target="#mesa" hx-disabled-elt="this">Mandar a cocina</button>{% endif %}
+    {% if m.cobrable %}<div class="cobro"><p class="total">{% if m.hay_pagos %}Faltan{% else %}Total{% endif %} <strong>{{ m.falta }}</strong></p><div class="partes">{% for x in m.partes %}<button hx-post="{% url 'en_mesa' m.numero 'cobrar' %}" hx-vals='{"entre": {{ x.n }}}' hx-target="#mesa" hx-disabled-elt="this"><b>{{ x.texto }}</b>Cobrar {{ x.importe }}</button>{% endfor %}</div></div>
+    {% elif m.vacia %}<button class="suelta" hx-post="{% url 'en_mesa' m.numero 'cobrar' %}" hx-target="#mesa">Se han ido sin pedir</button>
+    {% elif m.resto %}<p class="total">Van <strong>{{ m.total }}</strong></p>{% endif %}
+    {% if not m.vacia %}<button class="suelta" hx-post="{% url 'en_mesa' m.numero 'pedir' %}" hx-target="#mesa">{% if m.piden %}Ya no piden la cuenta{% else %}Piden la cuenta{% endif %}</button>{% endif %}
+    <div class="menu">{% for g in m.carta %}<h3>{{ g.nombre }}</h3><div class="platos">{% for x in g.platos %}<button id="p{{ x.id }}" hx-post="{% url 'en_mesa' m.numero 'apuntar' %}" hx-vals='{"plato": {{ x.id }}}' hx-target="#mesa" {% if x.agotado %}disabled{% endif %}><svg aria-hidden="true"><use href="#d-{{ x.dibujo }}"/></svg><span>{{ x.nombre }}<small>{% if x.agotado %}Agotado{% elif x.quedan %}{% if x.quedan == 1 %}Queda 1{% else %}Quedan {{ x.quedan }}{% endif %}{% else %}{{ x.precio }}{% endif %}</small></span>{% if x.van %}<i>{{ x.van }}</i>{% endif %}</button>{% endfor %}</div>{% endfor %}</div>
+  {% endif %}
+</div>

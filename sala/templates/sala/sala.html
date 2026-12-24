@@ -1,0 +1,8 @@
+{% extends "sala/base.html" %}
+{% block titulo %}Sala | Comanda{% endblock %}
+{% block contenido %}
+<div class="dos">
+  <section aria-label="Plano de la sala"><i hidden hx-get="{% url 'plano' %}" hx-target="#plano" hx-vals='js:{mesa: document.querySelector("#mesa [data-mesa]")?.dataset.mesa ?? 0}' hx-trigger="every 5s, sala-cambia from:body"></i><div id="plano">{% include "sala/partes/plano.html" %}</div></section>
+  <aside id="mesa" hx-sync="#mesa:queue all" aria-live="polite">{% if m %}{% include "sala/partes/mesa.html" %}{% else %}<div class="papel"><h2>Elige una mesa</h2><p>El mantel te dice cómo va: amarillo, hay platos por llevar; rojo, esperan de más; sin mantel, está libre.</p></div>{% endif %}</aside>
+</div>
+{% endblock %}
