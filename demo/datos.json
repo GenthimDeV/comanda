@@ -1,0 +1,3653 @@
+{
+ "ing": [
+  {
+   "id": 148,
+   "nombre": "Anchoa",
+   "raciones": 22,
+   "minimo": 6,
+   "coste": 60
+  },
+  {
+   "id": 152,
+   "nombre": "Arroz",
+   "raciones": 34,
+   "minimo": 8,
+   "coste": 45
+  },
+  {
+   "id": 155,
+   "nombre": "Berenjena",
+   "raciones": 13,
+   "minimo": 4,
+   "coste": 90
+  },
+  {
+   "id": 145,
+   "nombre": "Boniato",
+   "raciones": 26,
+   "minimo": 6,
+   "coste": 40
+  },
+  {
+   "id": 157,
+   "nombre": "Café",
+   "raciones": 30,
+   "minimo": 6,
+   "coste": 30
+  },
+  {
+   "id": 158,
+   "nombre": "Huevo",
+   "raciones": 36,
+   "minimo": 10,
+   "coste": 25
+  },
+  {
+   "id": 154,
+   "nombre": "Limón",
+   "raciones": 38,
+   "minimo": 10,
+   "coste": 15
+  },
+  {
+   "id": 156,
+   "nombre": "Lubina",
+   "raciones": 3,
+   "minimo": 3,
+   "coste": 610
+  },
+  {
+   "id": 150,
+   "nombre": "Patata",
+   "raciones": 40,
+   "minimo": 8,
+   "coste": 25
+  },
+  {
+   "id": 159,
+   "nombre": "Piña",
+   "raciones": 9,
+   "minimo": 4,
+   "coste": 110
+  },
+  {
+   "id": 153,
+   "nombre": "Pollo",
+   "raciones": 16,
+   "minimo": 5,
+   "coste": 240
+  },
+  {
+   "id": 149,
+   "nombre": "Pulpo",
+   "raciones": 5,
+   "minimo": 4,
+   "coste": 520
+  },
+  {
+   "id": 147,
+   "nombre": "Queso fresco",
+   "raciones": 14,
+   "minimo": 5,
+   "coste": 80
+  },
+  {
+   "id": 151,
+   "nombre": "Setas",
+   "raciones": 12,
+   "minimo": 5,
+   "coste": 180
+  },
+  {
+   "id": 146,
+   "nombre": "Tomate",
+   "raciones": 30,
+   "minimo": 8,
+   "coste": 55
+  },
+  {
+   "id": 160,
+   "nombre": "Vino",
+   "raciones": 24,
+   "minimo": 6,
+   "coste": 160
+  }
+ ],
+ "platos": [
+  {
+   "id": 109,
+   "nombre": "Croquetas de boniato",
+   "grupo": "Para empezar",
+   "partida": "fuegos",
+   "precio": 750,
+   "minutos": 7,
+   "dibujo": "croquetas",
+   "en_carta": true,
+   "receta": [
+    [
+     145,
+     1
+    ],
+    [
+     158,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 110,
+   "nombre": "Tomate con queso fresco",
+   "grupo": "Para empezar",
+   "partida": "frios",
+   "precio": 820,
+   "minutos": 4,
+   "dibujo": "tomate",
+   "en_carta": true,
+   "receta": [
+    [
+     146,
+     2
+    ],
+    [
+     147,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 111,
+   "nombre": "Gildas",
+   "grupo": "Para empezar",
+   "partida": "frios",
+   "precio": 540,
+   "minutos": 3,
+   "dibujo": "gildas",
+   "en_carta": true,
+   "receta": [
+    [
+     148,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 112,
+   "nombre": "Pulpo a la brasa",
+   "grupo": "Segundos",
+   "partida": "fuegos",
+   "precio": 1950,
+   "minutos": 12,
+   "dibujo": "pulpo",
+   "en_carta": true,
+   "receta": [
+    [
+     149,
+     1
+    ],
+    [
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 113,
+   "nombre": "Arroz de setas",
+   "grupo": "Segundos",
+   "partida": "fuegos",
+   "precio": 1480,
+   "minutos": 18,
+   "dibujo": "arroz",
+   "en_carta": true,
+   "receta": [
+    [
+     152,
+     1
+    ],
+    [
+     151,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 114,
+   "nombre": "Pollo al limón",
+   "grupo": "Segundos",
+   "partida": "fuegos",
+   "precio": 1350,
+   "minutos": 15,
+   "dibujo": "pollo",
+   "en_carta": true,
+   "receta": [
+    [
+     153,
+     1
+    ],
+    [
+     154,
+     1
+    ],
+    [
+     150,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 115,
+   "nombre": "Berenjena lacada",
+   "grupo": "Segundos",
+   "partida": "fuegos",
+   "precio": 1180,
+   "minutos": 11,
+   "dibujo": "berenjena",
+   "en_carta": true,
+   "receta": [
+    [
+     155,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 116,
+   "nombre": "Lubina entera",
+   "grupo": "Segundos",
+   "partida": "fuegos",
+   "precio": 2300,
+   "minutos": 16,
+   "dibujo": "lubina",
+   "en_carta": true,
+   "receta": [
+    [
+     156,
+     1
+    ],
+    [
+     154,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 117,
+   "nombre": "Flan de café",
+   "grupo": "Postres",
+   "partida": "postres",
+   "precio": 580,
+   "minutos": 2,
+   "dibujo": "flan",
+   "en_carta": true,
+   "receta": [
+    [
+     157,
+     1
+    ],
+    [
+     158,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 118,
+   "nombre": "Piña asada",
+   "grupo": "Postres",
+   "partida": "postres",
+   "precio": 640,
+   "minutos": 6,
+   "dibujo": "pina",
+   "en_carta": true,
+   "receta": [
+    [
+     159,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 119,
+   "nombre": "Limonada",
+   "grupo": "Bebidas",
+   "partida": "barra",
+   "precio": 380,
+   "minutos": 2,
+   "dibujo": "limonada",
+   "en_carta": true,
+   "receta": [
+    [
+     154,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 120,
+   "nombre": "Vino de la casa",
+   "grupo": "Bebidas",
+   "partida": "barra",
+   "precio": 450,
+   "minutos": 1,
+   "dibujo": "vino",
+   "en_carta": true,
+   "receta": [
+    [
+     160,
+     1
+    ]
+   ]
+  }
+ ],
+ "mesas": [
+  {
+   "numero": 1,
+   "sillas": 2
+  },
+  {
+   "numero": 2,
+   "sillas": 4
+  },
+  {
+   "numero": 3,
+   "sillas": 4
+  },
+  {
+   "numero": 4,
+   "sillas": 6
+  },
+  {
+   "numero": 5,
+   "sillas": 2
+  },
+  {
+   "numero": 6,
+   "sillas": 4
+  },
+  {
+   "numero": 7,
+   "sillas": 2
+  },
+  {
+   "numero": 8,
+   "sillas": 2
+  },
+  {
+   "numero": 9,
+   "sillas": 4
+  },
+  {
+   "numero": 10,
+   "sillas": 4
+  },
+  {
+   "numero": 11,
+   "sillas": 4
+  },
+  {
+   "numero": 12,
+   "sillas": 6
+  }
+ ],
+ "cuentas": [
+  {
+   "id": 209,
+   "mesa": 1,
+   "gente": 2,
+   "nombre": "Lago",
+   "atiende": "Iván",
+   "abierta": -1800,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1902,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1620
+    },
+    {
+     "id": 1903,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1620
+    },
+    {
+     "id": 1904,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -540
+    },
+    {
+     "id": 1905,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -540
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "mesa": 2,
+   "gente": 4,
+   "nombre": "Quintana",
+   "atiende": "Marta",
+   "abierta": -3600,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1906,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3300
+    },
+    {
+     "id": 1907,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3300
+    },
+    {
+     "id": 1908,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3300
+    },
+    {
+     "id": 1909,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3300
+    },
+    {
+     "id": 1910,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3300
+    },
+    {
+     "id": 1911,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2040
+    },
+    {
+     "id": 1912,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2040
+    },
+    {
+     "id": 1913,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2040
+    },
+    {
+     "id": 1914,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2040
+    }
+   ]
+  },
+  {
+   "id": 211,
+   "mesa": 4,
+   "gente": 6,
+   "nombre": "Castaño",
+   "atiende": "Marta",
+   "abierta": -4500,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1915,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4080
+    },
+    {
+     "id": 1916,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4080
+    },
+    {
+     "id": 1917,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4080
+    },
+    {
+     "id": 1918,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4080
+    },
+    {
+     "id": 1919,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4200
+    },
+    {
+     "id": 1920,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4200
+    },
+    {
+     "id": 1921,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4200
+    },
+    {
+     "id": 1922,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4200
+    },
+    {
+     "id": 1923,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -1560
+    },
+    {
+     "id": 1924,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "Sin queso",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -1560
+    },
+    {
+     "id": 1925,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -1560
+    },
+    {
+     "id": 1926,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -1560
+    }
+   ]
+  },
+  {
+   "id": 212,
+   "mesa": 5,
+   "gente": 2,
+   "nombre": "Vidal",
+   "atiende": "Iván",
+   "abierta": -5700,
+   "cerrada": null,
+   "piden": true,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1927,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5400
+    },
+    {
+     "id": 1928,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4200
+    },
+    {
+     "id": 1929,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -4200
+    },
+    {
+     "id": 1930,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1500
+    },
+    {
+     "id": 1931,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5400
+    }
+   ]
+  },
+  {
+   "id": 213,
+   "mesa": 6,
+   "gente": 4,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -2400,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1932,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2040
+    },
+    {
+     "id": 1933,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2040
+    },
+    {
+     "id": 1934,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2160
+    },
+    {
+     "id": 1935,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2160
+    },
+    {
+     "id": 1936,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2160
+    },
+    {
+     "id": 1937,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "apuntada",
+     "prisa": false,
+     "mandada": null
+    },
+    {
+     "id": 1938,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "Sin queso",
+     "estado": "apuntada",
+     "prisa": false,
+     "mandada": null
+    },
+    {
+     "id": 1939,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "apuntada",
+     "prisa": false,
+     "mandada": null
+    }
+   ]
+  },
+  {
+   "id": 214,
+   "mesa": 7,
+   "gente": 2,
+   "nombre": "Bravo",
+   "atiende": "Iván",
+   "abierta": -600,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1940,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -180
+    },
+    {
+     "id": 1941,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "Poco hielo",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -180
+    }
+   ]
+  },
+  {
+   "id": 215,
+   "mesa": 8,
+   "gente": 2,
+   "nombre": "Otero",
+   "atiende": "Iván",
+   "abierta": -3000,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1942,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2760
+    },
+    {
+     "id": 1943,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1920
+    },
+    {
+     "id": 1944,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1920
+    },
+    {
+     "id": 1945,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -540
+    },
+    {
+     "id": 1946,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -540
+    }
+   ]
+  },
+  {
+   "id": 216,
+   "mesa": 10,
+   "gente": 4,
+   "nombre": "Vega",
+   "atiende": "Marta",
+   "abierta": -3900,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1947,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3600
+    },
+    {
+     "id": 1948,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3600
+    },
+    {
+     "id": 1949,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 1950,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 1951,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 1952,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 1953,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3600
+    },
+    {
+     "id": 1954,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -3600
+    },
+    {
+     "id": 1955,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "lista",
+     "prisa": false,
+     "mandada": -360
+    },
+    {
+     "id": 1956,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "lista",
+     "prisa": false,
+     "mandada": -360
+    }
+   ]
+  },
+  {
+   "id": 217,
+   "mesa": 11,
+   "gente": 3,
+   "nombre": "Ibarra",
+   "atiende": "Iván",
+   "abierta": -1200,
+   "cerrada": null,
+   "piden": false,
+   "pagos": [],
+   "lineas": [
+    {
+     "id": 1957,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1080
+    },
+    {
+     "id": 1958,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1080
+    },
+    {
+     "id": 1959,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -720
+    },
+    {
+     "id": 1960,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -720
+    },
+    {
+     "id": 1961,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "cocina",
+     "prisa": false,
+     "mandada": -720
+    }
+   ]
+  },
+  {
+   "id": 218,
+   "mesa": 1,
+   "gente": 2,
+   "nombre": "Pardo",
+   "atiende": "Iván",
+   "abierta": -8100,
+   "cerrada": -2700,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 5160,
+     "propina": 0,
+     "hecho": -2700,
+     "medio": "efectivo"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 1962,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7620
+    },
+    {
+     "id": 1963,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7620
+    },
+    {
+     "id": 1964,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6600
+    },
+    {
+     "id": 1965,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6600
+    },
+    {
+     "id": 1966,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7800
+    },
+    {
+     "id": 1967,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7800
+    }
+   ]
+  },
+  {
+   "id": 219,
+   "mesa": 3,
+   "gente": 3,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -6600,
+   "cerrada": -900,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 9180,
+     "propina": 0,
+     "hecho": -900,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 1968,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6120
+    },
+    {
+     "id": 1969,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6120
+    },
+    {
+     "id": 1970,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5100
+    },
+    {
+     "id": 1971,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5100
+    },
+    {
+     "id": 1972,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5100
+    },
+    {
+     "id": 1973,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1620
+    },
+    {
+     "id": 1974,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1620
+    },
+    {
+     "id": 1975,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -1620
+    },
+    {
+     "id": 1976,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 1977,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 1978,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    }
+   ]
+  },
+  {
+   "id": 220,
+   "mesa": 7,
+   "gente": 2,
+   "nombre": "Luque",
+   "atiende": "Iván",
+   "abierta": -7500,
+   "cerrada": -1500,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 5360,
+     "propina": 0,
+     "hecho": -1500,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 1979,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7020
+    },
+    {
+     "id": 1980,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7020
+    },
+    {
+     "id": 1981,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6000
+    },
+    {
+     "id": 1982,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6000
+    },
+    {
+     "id": 1983,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2220
+    },
+    {
+     "id": 1984,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7200
+    },
+    {
+     "id": 1985,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7200
+    }
+   ]
+  },
+  {
+   "id": 221,
+   "mesa": 9,
+   "gente": 4,
+   "nombre": "Etxeberria",
+   "atiende": "Iván",
+   "abierta": -7200,
+   "cerrada": -1200,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 9660,
+     "propina": 500,
+     "hecho": -1200,
+     "medio": "efectivo"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 1986,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6720
+    },
+    {
+     "id": 1987,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6720
+    },
+    {
+     "id": 1988,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6720
+    },
+    {
+     "id": 1989,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5700
+    },
+    {
+     "id": 1990,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5700
+    },
+    {
+     "id": 1991,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5700
+    },
+    {
+     "id": 1992,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -5700
+    },
+    {
+     "id": 1993,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6900
+    },
+    {
+     "id": 1994,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6900
+    },
+    {
+     "id": 1995,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6900
+    },
+    {
+     "id": 1996,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6900
+    }
+   ]
+  },
+  {
+   "id": 222,
+   "mesa": 11,
+   "gente": 3,
+   "nombre": "Cid",
+   "atiende": "Marta",
+   "abierta": -8280,
+   "cerrada": -2100,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 9390,
+     "propina": 950,
+     "hecho": -2100,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 1997,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7800
+    },
+    {
+     "id": 1998,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7800
+    },
+    {
+     "id": 1999,
+     "plato": 116,
+     "nombre": "Lubina entera",
+     "precio": 2300,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6780
+    },
+    {
+     "id": 2000,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6780
+    },
+    {
+     "id": 2001,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6780
+    },
+    {
+     "id": 2002,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2820
+    },
+    {
+     "id": 2003,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2820
+    },
+    {
+     "id": 2004,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2820
+    },
+    {
+     "id": 2005,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7980
+    },
+    {
+     "id": 2006,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7980
+    },
+    {
+     "id": 2007,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7980
+    }
+   ]
+  },
+  {
+   "id": 223,
+   "mesa": 12,
+   "gente": 5,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -7800,
+   "cerrada": -1680,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 13220,
+     "propina": 0,
+     "hecho": -1680,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2008,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7320
+    },
+    {
+     "id": 2009,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7320
+    },
+    {
+     "id": 2010,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7320
+    },
+    {
+     "id": 2011,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 2012,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 2013,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 2014,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 2015,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -6300
+    },
+    {
+     "id": 2016,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 2017,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 2018,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 2019,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -2400
+    },
+    {
+     "id": 2020,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7500
+    },
+    {
+     "id": 2021,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7500
+    },
+    {
+     "id": 2022,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7500
+    },
+    {
+     "id": 2023,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7500
+    },
+    {
+     "id": 2024,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -7500
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "mesa": 2,
+   "gente": 4,
+   "nombre": "",
+   "atiende": "Iván",
+   "abierta": -28800,
+   "cerrada": -24300,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 12100,
+     "propina": 600,
+     "hecho": -24300,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2025,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28320
+    },
+    {
+     "id": 2026,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28320
+    },
+    {
+     "id": 2027,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28320
+    },
+    {
+     "id": 2028,
+     "plato": 116,
+     "nombre": "Lubina entera",
+     "precio": 2300,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    },
+    {
+     "id": 2029,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    },
+    {
+     "id": 2030,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    },
+    {
+     "id": 2031,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    },
+    {
+     "id": 2032,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25020
+    },
+    {
+     "id": 2033,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25020
+    },
+    {
+     "id": 2034,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25020
+    },
+    {
+     "id": 2035,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28500
+    },
+    {
+     "id": 2036,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28500
+    },
+    {
+     "id": 2037,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28500
+    },
+    {
+     "id": 2038,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -28500
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "mesa": 4,
+   "gente": 5,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -28200,
+   "cerrada": -23700,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 12720,
+     "propina": 0,
+     "hecho": -23700,
+     "medio": "efectivo"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2039,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27720
+    },
+    {
+     "id": 2040,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27720
+    },
+    {
+     "id": 2041,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27720
+    },
+    {
+     "id": 2042,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26700
+    },
+    {
+     "id": 2043,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26700
+    },
+    {
+     "id": 2044,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26700
+    },
+    {
+     "id": 2045,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26700
+    },
+    {
+     "id": 2046,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26700
+    },
+    {
+     "id": 2047,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24420
+    },
+    {
+     "id": 2048,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24420
+    },
+    {
+     "id": 2049,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24420
+    },
+    {
+     "id": 2050,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27900
+    },
+    {
+     "id": 2051,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27900
+    },
+    {
+     "id": 2052,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27900
+    },
+    {
+     "id": 2053,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27900
+    },
+    {
+     "id": 2054,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27900
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "mesa": 6,
+   "gente": 3,
+   "nombre": "",
+   "atiende": "Iván",
+   "abierta": -27600,
+   "cerrada": -23100,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 7830,
+     "propina": 800,
+     "hecho": -23100,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2055,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27120
+    },
+    {
+     "id": 2056,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27120
+    },
+    {
+     "id": 2057,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26100
+    },
+    {
+     "id": 2058,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26100
+    },
+    {
+     "id": 2059,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26100
+    },
+    {
+     "id": 2060,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23820
+    },
+    {
+     "id": 2061,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    },
+    {
+     "id": 2062,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    },
+    {
+     "id": 2063,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27300
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "mesa": 1,
+   "gente": 2,
+   "nombre": "",
+   "atiende": "Iván",
+   "abierta": -27300,
+   "cerrada": -22800,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 6920,
+     "propina": 0,
+     "hecho": -22800,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2064,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26820
+    },
+    {
+     "id": 2065,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26820
+    },
+    {
+     "id": 2066,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25800
+    },
+    {
+     "id": 2067,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25800
+    },
+    {
+     "id": 2068,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23520
+    },
+    {
+     "id": 2069,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23520
+    },
+    {
+     "id": 2070,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27000
+    },
+    {
+     "id": 2071,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -27000
+    }
+   ]
+  },
+  {
+   "id": 228,
+   "mesa": 8,
+   "gente": 2,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -26400,
+   "cerrada": -21900,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 6370,
+     "propina": 0,
+     "hecho": -21900,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2072,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25920
+    },
+    {
+     "id": 2073,
+     "plato": 110,
+     "nombre": "Tomate con queso fresco",
+     "precio": 820,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25920
+    },
+    {
+     "id": 2074,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24900
+    },
+    {
+     "id": 2075,
+     "plato": 112,
+     "nombre": "Pulpo a la brasa",
+     "precio": 1950,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24900
+    },
+    {
+     "id": 2076,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26100
+    },
+    {
+     "id": 2077,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -26100
+    }
+   ]
+  },
+  {
+   "id": 229,
+   "mesa": 10,
+   "gente": 4,
+   "nombre": "",
+   "atiende": "Iván",
+   "abierta": -25800,
+   "cerrada": -21300,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 10750,
+     "propina": 0,
+     "hecho": -21300,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2078,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25320
+    },
+    {
+     "id": 2079,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25320
+    },
+    {
+     "id": 2080,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25320
+    },
+    {
+     "id": 2081,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24300
+    },
+    {
+     "id": 2082,
+     "plato": 114,
+     "nombre": "Pollo al limón",
+     "precio": 1350,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24300
+    },
+    {
+     "id": 2083,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24300
+    },
+    {
+     "id": 2084,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -24300
+    },
+    {
+     "id": 2085,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22020
+    },
+    {
+     "id": 2086,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22020
+    },
+    {
+     "id": 2087,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22020
+    },
+    {
+     "id": 2088,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25500
+    },
+    {
+     "id": 2089,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25500
+    },
+    {
+     "id": 2090,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25500
+    },
+    {
+     "id": 2091,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -25500
+    }
+   ]
+  },
+  {
+   "id": 230,
+   "mesa": 5,
+   "gente": 2,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -24000,
+   "cerrada": -19500,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 4990,
+     "propina": 500,
+     "hecho": -19500,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2092,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23520
+    },
+    {
+     "id": 2093,
+     "plato": 109,
+     "nombre": "Croquetas de boniato",
+     "precio": 750,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23520
+    },
+    {
+     "id": 2094,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22500
+    },
+    {
+     "id": 2095,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22500
+    },
+    {
+     "id": 2096,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23700
+    },
+    {
+     "id": 2097,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23700
+    }
+   ]
+  },
+  {
+   "id": 231,
+   "mesa": 3,
+   "gente": 4,
+   "nombre": "",
+   "atiende": "Marta",
+   "abierta": -23400,
+   "cerrada": -18900,
+   "piden": false,
+   "pagos": [
+    {
+     "importe": 11860,
+     "propina": 600,
+     "hecho": -18900,
+     "medio": "tarjeta"
+    }
+   ],
+   "lineas": [
+    {
+     "id": 2098,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22920
+    },
+    {
+     "id": 2099,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22920
+    },
+    {
+     "id": 2100,
+     "plato": 111,
+     "nombre": "Gildas",
+     "precio": 540,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -22920
+    },
+    {
+     "id": 2101,
+     "plato": 116,
+     "nombre": "Lubina entera",
+     "precio": 2300,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -21900
+    },
+    {
+     "id": 2102,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -21900
+    },
+    {
+     "id": 2103,
+     "plato": 115,
+     "nombre": "Berenjena lacada",
+     "precio": 1180,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -21900
+    },
+    {
+     "id": 2104,
+     "plato": 113,
+     "nombre": "Arroz de setas",
+     "precio": 1480,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -21900
+    },
+    {
+     "id": 2105,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -19620
+    },
+    {
+     "id": 2106,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -19620
+    },
+    {
+     "id": 2107,
+     "plato": 118,
+     "nombre": "Piña asada",
+     "precio": 640,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -19620
+    },
+    {
+     "id": 2108,
+     "plato": 117,
+     "nombre": "Flan de café",
+     "precio": 580,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -19620
+    },
+    {
+     "id": 2109,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23100
+    },
+    {
+     "id": 2110,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23100
+    },
+    {
+     "id": 2111,
+     "plato": 120,
+     "nombre": "Vino de la casa",
+     "precio": 450,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23100
+    },
+    {
+     "id": 2112,
+     "plato": 119,
+     "nombre": "Limonada",
+     "precio": 380,
+     "nota": "",
+     "estado": "servida",
+     "prisa": false,
+     "mandada": -23100
+    }
+   ]
+  }
+ ],
+ "reservas": [
+  {
+   "id": 187,
+   "mesa": 12,
+   "nombre": "Montes",
+   "personas": 6,
+   "desde": 150,
+   "hasta": 285,
+   "nota": "Cumpleaños. Traen su tarta",
+   "estado": "pendiente"
+  },
+  {
+   "id": 183,
+   "mesa": 3,
+   "nombre": "Roig",
+   "personas": 4,
+   "desde": 165,
+   "hasta": 280,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 182,
+   "mesa": 2,
+   "nombre": "Ferrer",
+   "personas": 3,
+   "desde": 180,
+   "hasta": 295,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 184,
+   "mesa": 5,
+   "nombre": "Soler",
+   "personas": 2,
+   "desde": 195,
+   "hasta": 290,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 186,
+   "mesa": 10,
+   "nombre": "Rey",
+   "personas": 4,
+   "desde": 195,
+   "hasta": 310,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 185,
+   "mesa": 8,
+   "nombre": "Salas",
+   "personas": 2,
+   "desde": 210,
+   "hasta": 305,
+   "nota": "Aniversario",
+   "estado": "pendiente"
+  },
+  {
+   "id": 189,
+   "mesa": 2,
+   "nombre": "Luque",
+   "personas": 4,
+   "desde": 1530,
+   "hasta": 1645,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 188,
+   "mesa": 4,
+   "nombre": "Pastor",
+   "personas": 6,
+   "desde": 1560,
+   "hasta": 1695,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 190,
+   "mesa": 1,
+   "nombre": "Navas",
+   "personas": 2,
+   "desde": 1590,
+   "hasta": 1685,
+   "nota": "Ventana, si se puede",
+   "estado": "pendiente"
+  },
+  {
+   "id": 191,
+   "mesa": 9,
+   "nombre": "Barrios",
+   "personas": 4,
+   "desde": 1590,
+   "hasta": 1705,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 192,
+   "mesa": 12,
+   "nombre": "Oliva",
+   "personas": 5,
+   "desde": 1605,
+   "hasta": 1740,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 195,
+   "mesa": 7,
+   "nombre": "Gil",
+   "personas": 2,
+   "desde": 2940,
+   "hasta": 3035,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 193,
+   "mesa": 3,
+   "nombre": "Cano",
+   "personas": 4,
+   "desde": 3000,
+   "hasta": 3115,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 194,
+   "mesa": 4,
+   "nombre": "Zafra",
+   "personas": 6,
+   "desde": 3030,
+   "hasta": 3165,
+   "nota": "Una silla alta",
+   "estado": "pendiente"
+  },
+  {
+   "id": 196,
+   "mesa": 10,
+   "nombre": "Prieto",
+   "personas": 3,
+   "desde": 3060,
+   "hasta": 3175,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 197,
+   "mesa": 6,
+   "nombre": "Arce",
+   "personas": 4,
+   "desde": 4410,
+   "hasta": 4525,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 198,
+   "mesa": 5,
+   "nombre": "Mora",
+   "personas": 2,
+   "desde": 4440,
+   "hasta": 4535,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 199,
+   "mesa": 2,
+   "nombre": "Sanz",
+   "personas": 3,
+   "desde": 5880,
+   "hasta": 5995,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 200,
+   "mesa": 12,
+   "nombre": "Bernal",
+   "personas": 6,
+   "desde": 7335,
+   "hasta": 7470,
+   "nota": "",
+   "estado": "pendiente"
+  },
+  {
+   "id": 201,
+   "mesa": 1,
+   "nombre": "Pardo",
+   "personas": 2,
+   "desde": 8760,
+   "hasta": 8855,
+   "nota": "",
+   "estado": "pendiente"
+  }
+ ],
+ "sucesos": [
+  {
+   "cuando": -180,
+   "quien": "Iván",
+   "texto": "Mesa 7: 2 platos a cocina"
+  },
+  {
+   "cuando": -240,
+   "quien": "Iván",
+   "texto": "Mesa 5: piden la cuenta"
+  },
+  {
+   "cuando": -360,
+   "quien": "Rosa",
+   "texto": "Postres de la mesa 10, listos"
+  },
+  {
+   "cuando": -600,
+   "quien": "Iván",
+   "texto": "Mesa 7: se sientan 2"
+  },
+  {
+   "cuando": -720,
+   "quien": "Iván",
+   "texto": "Mesa 11: 3 platos a cocina"
+  },
+  {
+   "cuando": -900,
+   "quien": "Nora",
+   "texto": "Mesa 3: cobrada"
+  },
+  {
+   "cuando": -1200,
+   "quien": "Nora",
+   "texto": "Mesa 9: cobrada"
+  },
+  {
+   "cuando": -1500,
+   "quien": "Iván",
+   "texto": "Mesa 7: libre"
+  },
+  {
+   "cuando": -1560,
+   "quien": "Marta",
+   "texto": "Mesa 4: 4 platos a cocina"
+  },
+  {
+   "cuando": -2100,
+   "quien": "Marta",
+   "texto": "Mesa 11: libre"
+  },
+  {
+   "cuando": -2700,
+   "quien": "Iván",
+   "texto": "Mesa 1: libre"
+  }
+ ],
+ "informes": {
+  "frase": "El lunes es tu noche más floja.",
+  "detalle": "Deja un 53 % menos que el sábado. Dos semanas suman 24414 $, un 8 % más que las dos anteriores.",
+  "noches": [
+   {
+    "alto": 45,
+    "fecha": "jueves 26 de noviembre",
+    "corta": "26/11",
+    "ventas": "1336 $",
+    "personas": "50 personas",
+    "vieja": true
+   },
+   {
+    "alto": 69,
+    "fecha": "viernes 27 de noviembre",
+    "corta": "27/11",
+    "ventas": "2064 $",
+    "personas": "78 personas",
+    "vieja": true
+   },
+   {
+    "alto": 85,
+    "fecha": "sábado 28 de noviembre",
+    "corta": "28/11",
+    "ventas": "2543 $",
+    "personas": "94 personas",
+    "vieja": true
+   },
+   {
+    "alto": 56,
+    "fecha": "domingo 29 de noviembre",
+    "corta": "29/11",
+    "ventas": "1679 $",
+    "personas": "66 personas",
+    "vieja": true
+   },
+   {
+    "alto": 32,
+    "fecha": "lunes 30 de noviembre",
+    "corta": "30/11",
+    "ventas": "963 $",
+    "personas": "41 personas",
+    "vieja": true
+   },
+   {
+    "alto": 36,
+    "fecha": "martes 1 de diciembre",
+    "corta": "1/12",
+    "ventas": "1085 $",
+    "personas": "44 personas",
+    "vieja": true
+   },
+   {
+    "alto": 49,
+    "fecha": "miércoles 2 de diciembre",
+    "corta": "2/12",
+    "ventas": "1474 $",
+    "personas": "56 personas",
+    "vieja": true
+   },
+   {
+    "alto": 41,
+    "fecha": "jueves 3 de diciembre",
+    "corta": "3/12",
+    "ventas": "1234 $",
+    "personas": "49 personas",
+    "vieja": true
+   },
+   {
+    "alto": 68,
+    "fecha": "viernes 4 de diciembre",
+    "corta": "4/12",
+    "ventas": "2032 $",
+    "personas": "85 personas",
+    "vieja": true
+   },
+   {
+    "alto": 77,
+    "fecha": "sábado 5 de diciembre",
+    "corta": "5/12",
+    "ventas": "2307 $",
+    "personas": "89 personas",
+    "vieja": true
+   },
+   {
+    "alto": 66,
+    "fecha": "domingo 6 de diciembre",
+    "corta": "6/12",
+    "ventas": "1968 $",
+    "personas": "72 personas",
+    "vieja": true
+   },
+   {
+    "alto": 40,
+    "fecha": "lunes 7 de diciembre",
+    "corta": "7/12",
+    "ventas": "1196 $",
+    "personas": "48 personas",
+    "vieja": true
+   },
+   {
+    "alto": 45,
+    "fecha": "martes 8 de diciembre",
+    "corta": "8/12",
+    "ventas": "1341 $",
+    "personas": "48 personas",
+    "vieja": true
+   },
+   {
+    "alto": 47,
+    "fecha": "miércoles 9 de diciembre",
+    "corta": "9/12",
+    "ventas": "1423 $",
+    "personas": "53 personas",
+    "vieja": true
+   },
+   {
+    "alto": 53,
+    "fecha": "jueves 10 de diciembre",
+    "corta": "10/12",
+    "ventas": "1578 $",
+    "personas": "56 personas",
+    "vieja": false
+   },
+   {
+    "alto": 66,
+    "fecha": "viernes 11 de diciembre",
+    "corta": "11/12",
+    "ventas": "1965 $",
+    "personas": "82 personas",
+    "vieja": false
+   },
+   {
+    "alto": 79,
+    "fecha": "sábado 12 de diciembre",
+    "corta": "12/12",
+    "ventas": "2366 $",
+    "personas": "89 personas",
+    "vieja": false
+   },
+   {
+    "alto": 65,
+    "fecha": "domingo 13 de diciembre",
+    "corta": "13/12",
+    "ventas": "1938 $",
+    "personas": "77 personas",
+    "vieja": false
+   },
+   {
+    "alto": 36,
+    "fecha": "lunes 14 de diciembre",
+    "corta": "14/12",
+    "ventas": "1075 $",
+    "personas": "49 personas",
+    "vieja": false
+   },
+   {
+    "alto": 50,
+    "fecha": "martes 15 de diciembre",
+    "corta": "15/12",
+    "ventas": "1512 $",
+    "personas": "55 personas",
+    "vieja": false
+   },
+   {
+    "alto": 51,
+    "fecha": "miércoles 16 de diciembre",
+    "corta": "16/12",
+    "ventas": "1544 $",
+    "personas": "59 personas",
+    "vieja": false
+   },
+   {
+    "alto": 42,
+    "fecha": "jueves 17 de diciembre",
+    "corta": "17/12",
+    "ventas": "1273 $",
+    "personas": "48 personas",
+    "vieja": false
+   },
+   {
+    "alto": 86,
+    "fecha": "viernes 18 de diciembre",
+    "corta": "18/12",
+    "ventas": "2582 $",
+    "personas": "93 personas",
+    "vieja": false
+   },
+   {
+    "alto": 86,
+    "fecha": "sábado 19 de diciembre",
+    "corta": "19/12",
+    "ventas": "2577 $",
+    "personas": "97 personas",
+    "vieja": false
+   },
+   {
+    "alto": 59,
+    "fecha": "domingo 20 de diciembre",
+    "corta": "20/12",
+    "ventas": "1766 $",
+    "personas": "70 personas",
+    "vieja": false
+   },
+   {
+    "alto": 44,
+    "fecha": "lunes 21 de diciembre",
+    "corta": "21/12",
+    "ventas": "1331 $",
+    "personas": "49 personas",
+    "vieja": false
+   },
+   {
+    "alto": 41,
+    "fecha": "martes 22 de diciembre",
+    "corta": "22/12",
+    "ventas": "1229 $",
+    "personas": "51 personas",
+    "vieja": false
+   },
+   {
+    "alto": 56,
+    "fecha": "miércoles 23 de diciembre",
+    "corta": "23/12",
+    "ventas": "1679 $",
+    "personas": "60 personas",
+    "vieja": false
+   }
+  ],
+  "marcas": [
+   {
+    "alto": 0,
+    "texto": "0 $"
+   },
+   {
+    "alto": 33,
+    "texto": "1000 $"
+   },
+   {
+    "alto": 67,
+    "texto": "2000 $"
+   },
+   {
+    "alto": 100,
+    "texto": "3000 $"
+   }
+  ],
+  "semana": [
+   {
+    "dia": "Lunes",
+    "ancho": 47,
+    "ventas": "1141 $",
+    "floja": true
+   },
+   {
+    "dia": "Martes",
+    "ancho": 53,
+    "ventas": "1291 $",
+    "floja": false
+   },
+   {
+    "dia": "Miércoles",
+    "ancho": 62,
+    "ventas": "1530 $",
+    "floja": false
+   },
+   {
+    "dia": "Jueves",
+    "ancho": 55,
+    "ventas": "1355 $",
+    "floja": false
+   },
+   {
+    "dia": "Viernes",
+    "ancho": 88,
+    "ventas": "2161 $",
+    "floja": false
+   },
+   {
+    "dia": "Sábado",
+    "ancho": 100,
+    "ventas": "2448 $",
+    "floja": false
+   },
+   {
+    "dia": "Domingo",
+    "ancho": 75,
+    "ventas": "1837 $",
+    "floja": false
+   }
+  ],
+  "platos": [
+   {
+    "nombre": "Pollo al limón",
+    "dibujo": "pollo",
+    "unidades": 296,
+    "deja": "3167 $",
+    "margen": 79,
+    "ancho": 100
+   },
+   {
+    "nombre": "Arroz de setas",
+    "dibujo": "arroz",
+    "unidades": 238,
+    "deja": "2987 $",
+    "margen": 85,
+    "ancho": 94
+   },
+   {
+    "nombre": "Croquetas de boniato",
+    "dibujo": "croquetas",
+    "unidades": 269,
+    "deja": "1843 $",
+    "margen": 91,
+    "ancho": 58
+   },
+   {
+    "nombre": "Berenjena lacada",
+    "dibujo": "berenjena",
+    "unidades": 167,
+    "deja": "1820 $",
+    "margen": 92,
+    "ancho": 57
+   },
+   {
+    "nombre": "Pulpo a la brasa",
+    "dibujo": "pulpo",
+    "unidades": 121,
+    "deja": "1700 $",
+    "margen": 72,
+    "ancho": 54
+   },
+   {
+    "nombre": "Tomate con queso fresco",
+    "dibujo": "tomate",
+    "unidades": 260,
+    "deja": "1638 $",
+    "margen": 77,
+    "ancho": 52
+   },
+   {
+    "nombre": "Lubina entera",
+    "dibujo": "lubina",
+    "unidades": 95,
+    "deja": "1591 $",
+    "margen": 73,
+    "ancho": 50
+   },
+   {
+    "nombre": "Vino de la casa",
+    "dibujo": "vino",
+    "unidades": 437,
+    "deja": "1267 $",
+    "margen": 64,
+    "ancho": 40
+   },
+   {
+    "nombre": "Flan de café",
+    "dibujo": "flan",
+    "unidades": 206,
+    "deja": "1082 $",
+    "margen": 91,
+    "ancho": 34
+   },
+   {
+    "nombre": "Limonada",
+    "dibujo": "limonada",
+    "unidades": 296,
+    "deja": "1080 $",
+    "margen": 96,
+    "ancho": 34
+   },
+   {
+    "nombre": "Gildas",
+    "dibujo": "gildas",
+    "unidades": 212,
+    "deja": "1018 $",
+    "margen": 89,
+    "ancho": 32
+   },
+   {
+    "nombre": "Piña asada",
+    "dibujo": "pina",
+    "unidades": 125,
+    "deja": "662 $",
+    "margen": 83,
+    "ancho": 21
+   }
+  ]
+ },
+ "papeles": {
+  "encargada": {
+   "nombre": "Nora",
+   "titulo": "Encargada",
+   "puede": [
+    "atender",
+    "caja",
+    "carta",
+    "cobrar",
+    "cocina",
+    "cocinar",
+    "precios",
+    "reservas",
+    "sala"
+   ],
+   "clave": "encargada"
+  },
+  "camarero": {
+   "nombre": "Iván",
+   "titulo": "Camarero",
+   "puede": [
+    "atender",
+    "reservas",
+    "sala"
+   ],
+   "clave": "camarero"
+  },
+  "cocina": {
+   "nombre": "Rosa",
+   "titulo": "Jefa de cocina",
+   "puede": [
+    "carta",
+    "cocina",
+    "cocinar"
+   ],
+   "clave": "cocina"
+  },
+  "duena": {
+   "nombre": "Carmen",
+   "titulo": "Dueña",
+   "puede": [
+    "atender",
+    "caja",
+    "carta",
+    "cobrar",
+    "cocina",
+    "informes",
+    "precios",
+    "reservas",
+    "sala"
+   ],
+   "clave": "duena"
+  }
+ },
+ "secciones": [
+  [
+   "sala",
+   "Sala"
+  ],
+  [
+   "reservas",
+   "Reservas"
+  ],
+  [
+   "cocina",
+   "Cocina"
+  ],
+  [
+   "carta",
+   "Carta"
+  ],
+  [
+   "caja",
+   "Caja"
+  ],
+  [
+   "informes",
+   "Informes"
+  ]
+ ],
+ "dias": [
+  "lunes",
+  "martes",
+  "miércoles",
+  "jueves",
+  "viernes",
+  "sábado",
+  "domingo"
+ ],
+ "meses": [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre"
+ ]
+}

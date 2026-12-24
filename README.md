@@ -2,7 +2,7 @@
 
 La noche de un restaurante inventado, vista desde arriba. Las mesas ocupadas están encendidas, la que espera de más se pone roja y la noche entera se puede mover hacia delante y hacia atrás.
 
-**Demo en línea:** <https://comanda-gdv.pages.dev>
+**Demo en línea:** <https://gdv-comanda.pages.dev>
 
 > La demo en línea funciona en el navegador, sin servidor ni base de datos. La versión completa, con Django y PostgreSQL, es la de este repositorio.
 
@@ -62,4 +62,14 @@ python manage.py runserver
 pytest
 ```
 
-En producción, con `DEBUG=0`, `SECRET_KEY` y `ALLOWED_HOSTS` ya definidas: `python manage.py collectstatic` y `gunicorn nucleo.wsgi`.
+### La demo en línea
+
+```bash
+cd demo && npm install && npm run build   # la deja en demo/dist
+```
+
+Usa las plantillas, los estilos y el JavaScript de esta aplicación. Lo único distinto es quién contesta: `demo/servidor.js` hace de Django dentro del navegador, con sus mismas reglas escritas aparte. Si cambia una regla en `sala/servicios.py`, hay que cambiarla también ahí. Cloudflare Pages la publica con cada cambio en `main`.
+
+### En producción
+
+Con `DEBUG=0`, `SECRET_KEY` y `ALLOWED_HOSTS` ya definidas: `python manage.py collectstatic` y `gunicorn nucleo.wsgi`.

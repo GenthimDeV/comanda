@@ -1,0 +1,7 @@
+{
+  "name": "comanda-demo",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node construir.mjs" },
+  "dependencies": { "nunjucks": "^3.2.4" }
+}
