@@ -88,7 +88,7 @@ class Linea(models.Model):
         ANULADA = "anulada", "Anulada"
 
     cuenta = models.ForeignKey(Cuenta, models.CASCADE, related_name="lineas")
-    plato = models.ForeignKey(Plato, models.PROTECT)
+    plato = models.ForeignKey(Plato, models.RESTRICT)
     nombre = models.CharField(max_length=60)
     precio = models.PositiveIntegerField()
     nota = models.CharField(max_length=60, blank=True)

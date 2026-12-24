@@ -169,3 +169,23 @@ class TestALaVez:
 def test_la_base_impide_una_despensa_negativa(local):
     with pytest.raises(IntegrityError), transaction.atomic():
         Ingrediente.objects.filter(local=local, nombre="Pulpo").update(raciones=-1)
+
+
+def test_a_los_tres_dias_se_borra_el_restaurante_pero_no_los_recientes(local):
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from sala.models import Local
+
+    reciente = nuevo_local()
+    Local.objects.filter(pk=local.pk).update(creado=timezone.now() - timedelta(days=4))
+    nuevo_local()
+    assert not Local.objects.filter(pk=local.pk).exists() and Local.objects.filter(pk=reciente.pk).exists()
+
+
+def test_un_plato_ya_pedido_no_se_puede_borrar(local):
+    from django.db.models import RestrictedError
+
+    with pytest.raises(RestrictedError):
+        plato(local, "Vino de la casa").delete()

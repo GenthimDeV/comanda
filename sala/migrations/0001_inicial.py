@@ -225,7 +225,7 @@ class Migration(migrations.Migration):
                 (
                     "plato",
                     models.ForeignKey(
-                        on_delete=django.db.models.deletion.PROTECT, to="sala.plato"
+                        on_delete=django.db.models.deletion.RESTRICT, to="sala.plato"
                     ),
                 ),
             ],
