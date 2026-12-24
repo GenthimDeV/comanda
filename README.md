@@ -51,4 +51,4 @@ python manage.py runserver
 pytest
 ```
 
-En producción: `DEBUG=0`, `SECRET_KEY`, `ALLOWED_HOSTS`, `python manage.py collectstatic` y `gunicorn nucleo.wsgi`.
+En producción, con `DEBUG=0`, `SECRET_KEY` y `ALLOWED_HOSTS` ya definidas: `python manage.py collectstatic` y `gunicorn nucleo.wsgi`.

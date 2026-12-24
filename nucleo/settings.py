@@ -45,3 +45,5 @@ if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 3
+# Sin esto, en producción un error 500 no deja rastro en la consola.
+LOGGING = {"version": 1, "disable_existing_loggers": False, "handlers": {"consola": {"class": "logging.StreamHandler"}}, "root": {"handlers": ["consola"], "level": "WARNING"}}
