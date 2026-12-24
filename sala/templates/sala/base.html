@@ -2,14 +2,16 @@
 <html lang="es">
   <head>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block titulo %}Comanda{% endblock %}</title>
-    <meta name="description" content="Panel de un restaurante inventado: mesas, cocina, carta y caja conectadas."><meta name="theme-color" content="#4c5a26">
-    <link rel="icon" href="{% static 'sala/icono.svg' %}"><link rel="stylesheet" href="{% static 'sala/estilo.css' %}"><script src="{% static 'sala/htmx.min.js' %}" defer></script><script src="{% static 'sala/morph.min.js' %}" defer></script><script src="{% static 'sala/comanda.js' %}" defer></script>
+    <meta name="description" content="La sala, la cocina y la caja de un restaurante inventado, en una noche que puedes mover."><meta name="theme-color" content="#0b1015">
+    <link rel="icon" href="{% static 'sala/icono.svg' %}"><link rel="preload" href="{% static 'sala/letrero.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'sala/estilo.css' %}"><link rel="stylesheet" href="{% static 'sala/mesas.css' %}"><script src="{% static 'sala/htmx.min.js' %}" defer></script><script src="{% static 'sala/morph.min.js' %}" defer></script><script src="{% static 'sala/comanda.js' %}" defer></script>
   </head>
-  <body hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-    {% include "sala/partes/dibujos.html" %}
-    <header><div class="ancho"><a class="marca" href="{% url 'sala' %}">Comanda</a>
-      <nav aria-label="Principal"><a href="{% url 'sala' %}"{% if seccion == "sala" %} aria-current="page"{% endif %}>Sala</a><a href="{% url 'cocina' %}"{% if seccion == "cocina" %} aria-current="page"{% endif %}>Cocina</a><a href="{% url 'carta' %}"{% if seccion == "carta" %} aria-current="page"{% endif %}>Carta</a><a href="{% url 'caja' %}"{% if seccion == "caja" %} aria-current="page"{% endif %}>Caja</a></nav></div></header>
-    <main class="ancho">{% block contenido %}{% endblock %}</main>
-    <footer class="ancho"><p>Este restaurante no existe: es una demo de GenthimDeV. Es solo tuyo y se borra a los tres días.</p><p><button hx-post="{% url 'reiniciar' %}">Empezar otro servicio</button><a href="https://github.com/GenthimDeV/comanda">Ver el código</a></p></footer>
+  <body class="en-{{ seccion }}" hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    <header class="cab"><a class="marca" href="{% url 'inicio' %}">Comanda</a>
+      <nav aria-label="Secciones">{% for s in secciones %}<a href="/{{ s.clave }}/"{% if s.clave == seccion %} aria-current="page"{% endif %}>{{ s.nombre }}</a>{% endfor %}</nav>
+      <form class="papel" action="{% url 'papel' %}" method="post">{% csrf_token %}<label for="papel">Ver como</label><select id="papel" name="papel">{% for p in papeles %}<option value="{{ p.clave }}"{% if p.clave == papel.clave %} selected{% endif %}>{{ p.titulo }}</option>{% endfor %}</select><noscript><button>Cambiar</button></noscript></form></header>
+    <main id="contenido">{% block contenido %}{% endblock %}</main>
+    <footer><p>El restaurante no existe: es una demo de GenthimDeV. Es solo tuyo, siempre se abre a las 21:20 y se borra a los tres días.</p><form action="{% url 'reiniciar' %}" method="post">{% csrf_token %}<button>Empezar otra noche</button><a href="https://github.com/GenthimDeV/comanda">Ver el código</a></form></footer>
   </body>
 </html>

@@ -1,10 +1,3 @@
 {% extends "sala/base.html" %}
 {% block titulo %}Caja | Comanda{% endblock %}
-{% block contenido %}
-<h1>Hoy van {{ j.vendido }}</h1><p class="entrada">{{ j.cuentas }} mesas cobradas, {{ j.por_persona }} por persona y {{ j.propinas }} de propinas. Quedan {{ j.abiertas }} en las mesas abiertas.</p>
-<div class="tres">
-  <section class="papel"><h2>Por horas</h2><ol class="horas">{% for h in j.horas %}<li><b>{% if h.alto %}{{ h.importe }}{% endif %}</b><i style="height:calc({{ h.alto }} * 2.4px)"></i><span>{{ h.hora }}</span></li>{% endfor %}</ol></section>
-  <section class="papel"><h2>Lo que más deja</h2><ol class="ranking">{% for r in j.ranking %}<li><svg aria-hidden="true"><use href="#d-{{ r.dibujo }}"/></svg><span>{{ r.nombre }}<i style="width:{{ r.ancho }}%"></i></span><b>{{ r.total }}<small>{{ r.veces }} servidos</small></b></li>{% endfor %}</ol></section>
-  <section class="papel"><h2>Quién hizo qué</h2><ol class="sucesos">{% for s in j.sucesos %}<li><time>{{ s.hora }}</time>{{ s.texto }}</li>{% endfor %}</ol></section>
-</div>
-{% endblock %}
+{% block contenido %}<div id="caja">{% include "sala/partes/caja.html" %}</div>{% endblock %}

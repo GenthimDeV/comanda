@@ -9,7 +9,7 @@ if not SECRET_KEY:
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
-INSTALLED_APPS = ["django.contrib.sessions", "django.contrib.staticfiles", "sala"]
+INSTALLED_APPS = ["django.contrib.sessions", "django.contrib.postgres", "django.contrib.staticfiles", "sala"]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
@@ -21,7 +21,7 @@ MIDDLEWARE = [
 ]
 ROOT_URLCONF = "nucleo.urls"
 WSGI_APPLICATION = "nucleo.wsgi.application"
-TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True, "OPTIONS": {"context_processors": ["django.template.context_processors.request"]}}]
+TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True, "OPTIONS": {"context_processors": ["sala.contexto.quien"]}}]
 
 DATABASES = {
     "default": {

@@ -1,0 +1,10 @@
+<section class="voz sin-hora"><div class="dice"><div class="aviso"><h1 class="g">{% if j.cerrado %}Noche cerrada con {{ j.vendido }}.{% else %}Llevas {{ j.vendido }} cobrados.{% endif %}</h1><p class="p">{% if j.cerrado %}Se cerró a las {{ j.cerrado }}.{% elif j.mesas_abiertas %}En las mesas abiertas hay {{ j.abiertas }} más.{% else %}Ya no queda nadie. Puedes cerrar.{% endif %}</p></div></div></section>
+<div class="dos caja"><section class="tira"><div class="hoja"><h2>Cierre de caja</h2><p class="sub">{{ j.fecha }}</p>
+    <dl><dt>Tarjeta</dt><dd>{{ j.tarjeta }}</dd><dt>Efectivo</dt><dd>{{ j.efectivo }}</dd><dt>De ello, propinas</dt><dd>{{ j.propinas }}</dd></dl><dl><dt>{{ j.cuentas }}</dt><dd></dd><dt>Por persona</dt><dd>{{ j.por_persona }}</dd></dl>
+    <p class="total"><span>Ventas</span><span>{{ j.vendido }}</span></p>
+    {% if j.aviso %}<p class="ojo" role="alert">{{ j.aviso }}</p>{% endif %}
+    {% if j.cerrado %}<p class="sello">{% if j.descuadre == "cuadra" %}Cuadra al centavo{% elif j.descuadre == "sobran" %}Sobran {{ j.diferencia }}{% else %}Faltan {{ j.diferencia }}{% endif %}</p><p class="sub">Contado: {{ j.contado }}</p>
+    {% elif j.mesas_abiertas %}<p class="sub">Para cerrar falta: {{ j.faltan }}.</p><a class="boton ancho" href="{% url 'sala' %}">Ver la sala</a>
+    {% else %}<form hx-post="{% url 'cerrar' %}" hx-target="#caja" novalidate><label>Cuenta el efectivo del cajón<input name="contado" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><button class="boton ancho">Cerrar la noche</button></form>{% endif %}</div></section>
+  <div class="listas"><section><h2>Últimos cobros</h2><ul>{% for p in j.pagos %}<li><span class="cuando">{{ p.hora }}</span><span class="quien">Mesa {{ p.mesa }}, {{ p.medio }}</span><b>{{ p.importe }}</b></li>{% endfor %}</ul></section>
+    <section><h2>Quién hizo qué</h2><ul>{% for s in j.sucesos %}<li><span class="cuando">{{ s.hora }}</span><span class="quien">{{ s.texto }}</span><small>{{ s.quien }}</small></li>{% endfor %}</ul></section></div></div>

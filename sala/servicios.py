@@ -6,7 +6,8 @@ from django.db import IntegrityError, transaction
 from django.db.models import F, Sum
 from django.utils import timezone
 
-from .models import Cuenta, Ingrediente, Linea, Mesa, Pago, Plato, Receta, Suceso
+from .models import Cuenta, Ingrediente, Linea, Mesa, Pago, Plato, Receta, Reserva, Suceso
+from .reloj import FIN, ahora, hora, minuto, momento
 
 
 class NoSePuede(Exception):
@@ -14,7 +15,7 @@ class NoSePuede(Exception):
 
 
 def _apunta(local, texto):
-    Suceso.objects.create(local=local, cuando=timezone.now(), texto=texto)
+    Suceso.objects.create(local=local, cuando=timezone.now(), quien=getattr(local, "quien", ""), texto=texto)
 
 
 def dinero(c):
@@ -22,12 +23,14 @@ def dinero(c):
     return f"{entero}{f',{resto:02}' if resto else ''}\u00a0$"
 
 
-def sentar(mesa: Mesa, comensales: int) -> Cuenta:
+def sentar(mesa: Mesa, comensales: int, nombre: str = "") -> Cuenta:
     if not 1 <= comensales <= mesa.sillas:
         raise NoSePuede(f"En la mesa {mesa.numero} caben {mesa.sillas}.")
+    if mesa.local.cerrado:
+        raise NoSePuede("La caja de esta noche ya está cerrada.")
     try:
         with transaction.atomic():
-            cuenta = Cuenta.objects.create(mesa=mesa, comensales=comensales, abierta=timezone.now())
+            cuenta = Cuenta.objects.create(mesa=mesa, comensales=comensales, nombre=nombre, atiende=getattr(mesa.local, "quien", ""), abierta=timezone.now())
     except IntegrityError:
         raise NoSePuede(f"La mesa {mesa.numero} ya está ocupada.") from None
     _apunta(mesa.local, f"Mesa {mesa.numero}: se sientan {comensales}")
@@ -143,7 +146,7 @@ def partes(importe: int, n: int) -> list[int]:
 
 
 @transaction.atomic
-def cobrar(local, cuenta_id, entre: int = 1, propina: int = 0) -> Cuenta:
+def cobrar(local, cuenta_id, entre: int = 1, propina: int = 0, medio: str = Pago.Medio.TARJETA) -> Cuenta:
     """Cobra una parte de lo que queda. Cuando no queda nada, la mesa se libera."""
     cuenta = _abierta(cuenta_id, local)
     if cuenta.lineas.filter(estado__in=[Linea.Estado.APUNTADA, Linea.Estado.COCINA, Linea.Estado.LISTA]).exists():
@@ -151,7 +154,7 @@ def cobrar(local, cuenta_id, entre: int = 1, propina: int = 0) -> Cuenta:
     queda = pendiente(cuenta)
     if queda > 0:
         importe = partes(queda, max(1, min(entre, 12)))[0]
-        Pago.objects.create(cuenta=cuenta, importe=importe, propina=max(0, propina), hecho=timezone.now())
+        Pago.objects.create(cuenta=cuenta, importe=importe, propina=max(0, propina), medio=medio if medio in Pago.Medio.values else Pago.Medio.TARJETA, hecho=timezone.now())
         _apunta(local, f"Mesa {cuenta.mesa.numero}: cobrados {dinero(importe)}")
         queda -= importe
     if queda <= 0:
@@ -190,3 +193,131 @@ def cambiar_plato(local, plato_id, precio=None, en_carta=None):
         _apunta(local, f"{plato.nombre} {'vuelve a la carta' if en_carta else 'sale de la carta'}")
     plato.save()
     return plato
+
+
+@transaction.atomic
+def servir(local, cuenta_id) -> int:
+    """Lleva a la mesa todo lo que cocina ha dejado listo."""
+    cuenta = _abierta(cuenta_id, local)
+    n = cuenta.lineas.filter(estado=Linea.Estado.LISTA).update(estado=Linea.Estado.SERVIDA)
+    if n:
+        _apunta(local, f"Mesa {cuenta.mesa.numero}: {n} {'platos servidos' if n > 1 else 'plato servido'}")
+    return n
+
+
+@transaction.atomic
+def meter_prisa(local, cuenta_id):
+    """Pone delante en la cocina lo que esta mesa lleva esperando."""
+    cuenta = _abierta(cuenta_id, local)
+    if not cuenta.lineas.filter(estado=Linea.Estado.COCINA).update(prisa=True):
+        raise NoSePuede("Cocina ya no tiene nada de esta mesa.")
+    _apunta(local, f"Mesa {cuenta.mesa.numero}: se avisa a cocina")
+    return cuenta
+
+
+# ── Reservas ──
+
+
+def dura(personas: int) -> int:
+    """Minutos que suele durar una mesa. Los grupos grandes se alargan."""
+    return 95 if personas <= 2 else 115 if personas <= 4 else 135
+
+
+def fin_previsto(local, cuenta) -> int:
+    """A qué minuto de la noche se librará la mesa. Si ya se ha pasado de su hora, se le dan diez minutos más."""
+    return max(minuto(local, cuenta.abierta) + dura(cuenta.comensales), ahora(local) + 10)
+
+
+def mesas_para(local, personas: int, desde: int, dia: int = 0, sin=None) -> list[Mesa]:
+    """Mesas donde caben y que estarán libres. Primero la más pequeña, para no gastar una de seis en una pareja."""
+    a, b = momento(local, desde, dia), momento(local, desde + dura(personas), dia)
+    ocupadas = set(Reserva.objects.filter(mesa__local=local, estado=Reserva.Estado.PENDIENTE, desde__lt=b, hasta__gt=a).exclude(pk=sin).values_list("mesa_id", flat=True))
+    if dia == 0:
+        ocupadas |= {c.mesa_id for c in Cuenta.objects.filter(mesa__local=local, cerrada__isnull=True) if fin_previsto(local, c) > desde}
+    return sorted((m for m in local.mesas.all() if m.sillas >= personas and m.pk not in ocupadas), key=lambda m: (m.sillas, m.numero))
+
+
+def reservar(local, numero: int, nombre: str, personas: int, desde: int, dia: int = 0, nota: str = "") -> Reserva:
+    nombre = nombre.strip()[:40]
+    mesa = local.mesas.filter(numero=numero).first()
+    if mesa is None:
+        raise NoSePuede("Esa mesa no existe.")
+    if len(nombre) < 2:
+        raise NoSePuede("Escribe a nombre de quién va.")
+    if not 1 <= personas <= mesa.sillas:
+        raise NoSePuede(f"En la mesa {numero} caben {mesa.sillas}.")
+    if not 0 <= dia <= 13 or not 0 <= desde <= FIN - 60 or (dia == 0 and desde < ahora(local)):
+        raise NoSePuede("Esa hora ya ha pasado o el restaurante está cerrado.")
+    if mesa not in mesas_para(local, personas, desde, dia):
+        raise NoSePuede(f"La mesa {numero} no estará libre a las {hora(desde)}.")
+    try:
+        with transaction.atomic():
+            r = Reserva.objects.create(mesa=mesa, nombre=nombre, personas=personas, desde=momento(local, desde, dia), hasta=momento(local, desde + dura(personas), dia), nota=nota.strip()[:80])
+    except IntegrityError:
+        raise NoSePuede(f"Alguien acaba de reservar la mesa {numero} a esa hora.") from None
+    _apunta(local, f"Reserva de {nombre}, {personas} a las {hora(desde)}")
+    return r
+
+
+def _reserva(local, pk) -> Reserva:
+    r = Reserva.objects.select_for_update(of=("self",)).select_related("mesa").filter(pk=pk, mesa__local=local, estado=Reserva.Estado.PENDIENTE).first()
+    if r is None:
+        raise NoSePuede("Esa reserva ya no está pendiente.")
+    return r
+
+
+@transaction.atomic
+def mover_reserva(local, pk, numero: int) -> Reserva:
+    r = _reserva(local, pk)
+    dia = (r.desde - local.creado).days if r.desde > momento(local, FIN) else 0
+    libre = next((m for m in mesas_para(local, r.personas, minuto(local, r.desde) - dia * 1440, dia, sin=r.pk) if m.numero == numero), None)
+    if libre is None:
+        raise NoSePuede(f"La mesa {numero} no estará libre a esa hora.")
+    r.mesa = libre
+    r.save(update_fields=["mesa"])
+    _apunta(local, f"{r.nombre} pasa a la mesa {numero}")
+    return r
+
+
+@transaction.atomic
+def anular_reserva(local, pk):
+    r = _reserva(local, pk)
+    r.estado = Reserva.Estado.ANULADA
+    r.save(update_fields=["estado"])
+    _apunta(local, f"Se anula la reserva de {r.nombre}")
+
+
+@transaction.atomic
+def llega_reserva(local, pk) -> Cuenta:
+    r = _reserva(local, pk)
+    if r.desde > momento(local, FIN):
+        raise NoSePuede("Esa reserva es de otro día.")
+    mesa = local.mesas.get(pk=r.mesa_id)
+    cuenta = sentar(mesa, r.personas, r.nombre)
+    r.estado = Reserva.Estado.SENTADA
+    r.save(update_fields=["estado"])
+    return cuenta
+
+
+# ── Cierre ──
+
+
+def efectivo(local) -> int:
+    return Pago.objects.filter(cuenta__mesa__local=local, medio=Pago.Medio.EFECTIVO).aggregate(s=Sum(F("importe") + F("propina")))["s"] or 0
+
+
+@transaction.atomic
+def cerrar_noche(local, contado: int) -> int:
+    """Cierra la caja y devuelve la diferencia entre lo contado y lo que debería haber."""
+    bloqueado = type(local).objects.select_for_update().get(pk=local.pk)
+    if bloqueado.cerrado:
+        raise NoSePuede("La caja ya está cerrada.")
+    abiertas = Cuenta.objects.filter(mesa__local=local, cerrada__isnull=True).count()
+    if abiertas:
+        raise NoSePuede(f"{'Queda 1 mesa' if abiertas == 1 else f'Quedan {abiertas} mesas'} por cobrar.")
+    if not 0 <= contado <= 10_000_000:
+        raise NoSePuede("Escribe cuánto efectivo has contado.")
+    local.cerrado, local.contado = timezone.now(), contado
+    local.save(update_fields=["cerrado", "contado"])
+    _apunta(local, "Caja cerrada")
+    return contado - efectivo(local)
