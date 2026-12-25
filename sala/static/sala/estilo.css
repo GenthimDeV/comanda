@@ -134,7 +134,7 @@ span.mesa { cursor: default; } span.mesa:hover .r { transform: none; }
 
 @media (min-width: 761px) {
   /* La sala cabe entera bajo la frase, también en un portátil bajito. Se centra, sin meter nunca una mesa debajo del papel. */
-  .sala { --an: min(100vw, max(800px, (100dvh - 110px) * 1.6)); --iz: clamp(0px, min((100vw - var(--an)) / 2, 100vw - 400px - var(--an) * .84), 100vw); width: min(100%, var(--an)); margin: calc(-1 * min(92px, var(--an) * .097 - 14px)) 0 0 var(--iz); }
+  .sala { --an: min(100vw, (100dvh - 110px) * 1.6, max(660px, (100dvh - 341px) * 2.77)); --iz: clamp(0px, min((100vw - var(--an)) / 2, 100vw - 400px - var(--an) * .84), 100vw); width: min(100%, var(--an)); margin: calc(-1 * min(92px, var(--an) * .097 - 14px)) 0 0 var(--iz); }
   .sala::before { content: ""; position: absolute; inset: 0 0 auto; height: 150px; background: linear-gradient(var(--noche) 18%, transparent); }
   .sala::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, var(--noche), transparent min(var(--iz), 9%) 90%, var(--noche)); }
   .sala.eligiendo { --an: min(100vw, 1240px, max(800px, (100dvh - 315px) * 2.2)); }
@@ -146,6 +146,7 @@ span.mesa { cursor: default; } span.mesa:hover .r { transform: none; }
 @media (min-width: 761px) and (max-width: 940px) { .dias { width: 100%; } }
 @media (min-width: 1081px) and (min-height: 880px) { .despensa { position: sticky; top: 16px; } }
 @media (min-width: 1081px) { .en-sala .voz { padding-right: 400px; } }
+@media (min-width: 1081px) and (max-width: 1279px) { .en-sala .voz { padding-right: 372px; column-gap: 24px; } .en-sala .g { font-size: clamp(21.5px, 2vw, 27px); } }
 @media (max-width: 1080px) { .dos, .dos.caja { grid-template-columns: minmax(0, 1fr); } .tira { max-width: 420px; } .semana, .dejan { grid-column: 1 / -1; } .hora { font-size: 84px; } .cab { gap: 20px; } .cab nav { gap: 18px; } .papel label { display: none; } }
 @media (max-width: 760px) {
   body { padding-bottom: 58px; } .cab { padding: 10px var(--lado) 4px; } .marca { font-size: 23px; } .papel label { display: block; }
