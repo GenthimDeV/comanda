@@ -1,6 +1,6 @@
 /* Dónde está cada mesa en la imagen de la sala. Sale de la escena 3D: no se edita a mano. */
-.sala { aspect-ratio: 1.6; background-image: url(img/ancho-vacia.avif); }
-.luz { background-image: url(img/ancho-llena.avif); }
+.sala { aspect-ratio: 1.6; background-image: url(img/ancho-vacia.webp); }
+.luz { background-image: url(img/ancho-llena.webp); }
 .luz.m1 { left: 4.99%; top: 4.94%; width: 19.20%; height: 30.43%; background-size: 520.88% 328.65%; background-position: 6.18% 7.10%; }
 .mesa.m1 { left: 14.59%; top: 16.04%; --w: 9.5cqw; --h: 8.4cqw; }
 .luz.m2 { left: 22.71%; top: 2.90%; width: 21.77%; height: 34.51%; background-size: 459.26% 289.77%; background-position: 29.04% 4.42%; }
@@ -26,8 +26,8 @@
 .luz.m12 { left: 57.97%; top: 56.19%; width: 32.53%; height: 45.95%; background-size: 307.44% 217.61%; background-position: 85.91% 103.97%; }
 .mesa.m12 { left: 74.23%; top: 74.04%; --w: 18.2cqw; --h: 10.7cqw; }
 @media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) {
-  .sala { aspect-ratio: 960 / 1334; background-image: url(img/alto-vacia.avif); }
-  .luz { background-image: url(img/alto-llena.avif); }
+  .sala { aspect-ratio: 960 / 1334; background-image: url(img/alto-vacia.webp); }
+  .luz { background-image: url(img/alto-llena.webp); }
   .luz.m1 { left: 5.64%; top: -1.32%; width: 34.49%; height: 24.59%; background-size: 289.90% 406.67%; background-position: 8.61% -1.76%; }
   .mesa.m1 { left: 22.89%; top: 7.84%; --w: 16.1cqw; --h: 14.2cqw; }
   .luz.m2 { left: 30.08%; top: -2.96%; width: 39.09%; height: 27.86%; background-size: 255.82% 358.87%; background-position: 49.38% -4.11%; }
