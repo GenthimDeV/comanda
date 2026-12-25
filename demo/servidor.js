@@ -5,7 +5,7 @@ let D,
   papel = "encargada",
   sig = 1e6;
 const nace = () => {
-  D = structuredClone(DATOS);
+  D = JSON.parse(JSON.stringify(DATOS));
   D.cerrado = null;
   D.contado = 0;
   T0 = Date.now();
