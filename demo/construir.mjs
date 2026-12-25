@@ -43,7 +43,7 @@ const compiladas = PAGINAS.map((n) => nunjucks.precompileString(n === "base" ? b
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
-cpSync(join(SALA, "static/sala"), join(DIST, "sala"), { recursive: true, filter: (f) => !f.endsWith(".css") });
+cpSync(join(SALA, "static/sala"), join(DIST, "sala"), { recursive: true, filter: (f) => !/\.(css|woff2)$/.test(f) });
 cpSync(join(DEMO, "miniatura.jpg"), join(DIST, "miniatura.jpg"));
 
 // En la aplicación la página entera se recarga; aquí se cambia el contenido, y hay que avisar a la barra de la noche.
@@ -62,12 +62,15 @@ mundo.window = mundo;
 vm.runInNewContext(`${plantillas}\n${servidor}`, mundo);
 if (!body.innerHTML?.includes('class="sala"')) throw new Error("La primera pantalla ha salido sin la sala: revisa construir.mjs");
 
-// Los estilos van dentro de la página: un viaje menos antes de ver algo.
-const estilos = ["estilo", "mesas"].map((f) => readFileSync(join(SALA, `static/sala/${f}.css`), "utf8")).join("\n").replace(/url\((?!["']?data:)/g, "url(/sala/");
+// Los estilos y las letras van dentro de la página: la primera pantalla sale de una vez, sin rótulos vacíos.
+const dentro = (f) => (f.endsWith(".woff2") ? `data:font/woff2;base64,${readFileSync(join(SALA, "static/sala", f), "base64")}` : `/sala/${f}`);
+const estilos = ["estilo", "mesas"].map((f) => readFileSync(join(SALA, `static/sala/${f}.css`), "utf8")).join("\n").replace(/url\((?!["']?data:)["']?([^"')]+)["']?\)/g, (_, f) => `url(${dentro(f)})`);
+const letras = estilos.match(/@font-face {[^}]*}/g).join("");
 // Las mismas dos fotos que pide la aplicación en base.html, según la pantalla.
 const fotos = [...readFileSync(join(SALA, "templates/sala/base.html"), "utf8").matchAll(/<link rel="preload" as="image"[^>]*>/g)].map(([l]) => l.replace(/{% static '(.*?)' %}/, "/$1")).join("");
 if (!fotos) throw new Error("base.html ya no pide las fotos de la sala: revisa construir.mjs");
-const scripts = ["sala/htmx.min.js", "sala/morph.min.js", "plantillas.js", "sala/comanda.js", "servidor.js"].map((f) => `<script src="/${f}"></script>`).join("");
+// Los guiones se piden antes que las fotos: sin ellos no hay barra de la noche, y son los que destapan la sala.
+const scripts = ["sala/htmx.min.js", "sala/morph.min.js", "plantillas.js", "sala/comanda.js", "servidor.js"].map((f) => `<script src="/${f}" defer></script>`).join("");
 writeFileSync(join(DIST, "index.html"), `<!doctype html>
 <html lang="es">
 <head>
@@ -76,13 +79,13 @@ writeFileSync(join(DIST, "index.html"), `<!doctype html>
 <link rel="icon" href="/sala/icono.svg" type="image/svg+xml"><link rel="canonical" href="${WEB}/">
 <meta property="og:type" content="website"><meta property="og:title" content="${TITULO}"><meta property="og:description" content="${TEXTO}">
 <meta property="og:url" content="${WEB}/"><meta property="og:image" content="${WEB}/miniatura.jpg"><meta name="twitter:card" content="summary_large_image">
-${["letrero", "texto"].map((f) => `<link rel="preload" href="/sala/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("")}
-<style>${estilos}</style>
-${fotos}
+<style>${letras}</style><script>["Letrero", "Texto"].forEach((f) => document.fonts.load("1em " + f))</script>
+<style>${estilos.replace(/@font-face {[^}]*}/g, "").trim()}</style>
+${scripts}${fotos}
 </head>
-<body class="${body.className}" hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}"><noscript><p>Esta demo necesita JavaScript.</p></noscript>${body.innerHTML}${scripts}</body>
+<body class="${body.className}" hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}"><noscript><p>Esta demo necesita JavaScript.</p></noscript>${body.innerHTML}</body>
 </html>
 `);
 const guarda = (ruta) => `${ruta}\n  Cache-Control: public, max-age=2592000\n`;
-writeFileSync(join(DIST, "_headers"), ["/sala/img/*", "/sala/letrero.woff2", "/sala/texto.woff2"].map(guarda).join(""));
+writeFileSync(join(DIST, "_headers"), ["/sala/img/*"].map(guarda).join(""));
 console.log("Demo lista en demo/dist");

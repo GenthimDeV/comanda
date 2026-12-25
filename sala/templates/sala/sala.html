@@ -5,5 +5,5 @@
 <div id="escena">{% include "sala/partes/escena.html" %}</div>
 <aside id="cuenta" class="papelito" hx-sync="#cuenta:queue all" aria-label="Mesa elegida" aria-live="polite">{% if m %}{% include "sala/partes/mesa.html" %}{% endif %}</aside>
 <section class="noche" aria-label="La noche"><div class="pie"><span id="gente">{{ e.gente }}</span><button id="ahora" hidden>Volver a ahora</button><span class="pista">Arrastra la hora</span></div>
-  <div class="pasa"><svg id="curva" viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="t" min="0" max="300" step="5" value="{{ e.minuto }}" aria-label="Mirar la sala a otra hora"><span class="agu" id="agu"></span><div class="horas" aria-hidden="true"><span>19:00</span><span>20:00</span><span>21:00</span><span>22:00</span><span>23:00</span><span>24:00</span></div></div></section>
+  <div class="pasa"><svg id="curva" viewBox="0 0 300 42" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" id="t" min="0" max="300" step="5" value="{{ e.minuto }}" aria-label="Mirar la sala a otra hora"><span class="agu" id="agu" style="left:calc({{ e.minuto }}% / 3)"></span><div class="horas" aria-hidden="true"><span>19:00</span><span>20:00</span><span>21:00</span><span>22:00</span><span>23:00</span><span>24:00</span></div></div></section>
 {% endblock %}
