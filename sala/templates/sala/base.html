@@ -1,9 +1,11 @@
 {% load static %}<!doctype html>
 <html lang="es">
   <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block titulo %}Comanda{% endblock %}</title>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.className = "espera"</script><title>{% block titulo %}Comanda{% endblock %}</title>
     <meta name="description" content="La sala, la cocina y la caja de un restaurante inventado, en una noche que puedes mover."><meta name="theme-color" content="#0b1015">
-    <link rel="icon" href="{% static 'sala/icono.svg' %}"><link rel="preload" href="{% static 'sala/letrero.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="{% static 'sala/icono.svg' %}"><link rel="preload" href="{% static 'sala/letrero.woff2' %}" as="font" type="font/woff2" crossorigin><link rel="preload" href="{% static 'sala/texto.woff2' %}" as="font" type="font/woff2" crossorigin>
+    {% if seccion == "sala" or seccion == "reservas" %}<link rel="preload" as="image" href="{% static 'sala/img/alto-vacia.webp' %}" media="(max-width: 760px), (max-width: 1080px) and (orientation: portrait)"><link rel="preload" as="image" href="{% static 'sala/img/alto-llena.webp' %}" media="(max-width: 760px), (max-width: 1080px) and (orientation: portrait)">
+    <link rel="preload" as="image" href="{% static 'sala/img/ancho-vacia.webp' %}" media="(min-width: 1081px), (min-width: 761px) and (orientation: landscape)"><link rel="preload" as="image" href="{% static 'sala/img/ancho-llena.webp' %}" media="(min-width: 1081px), (min-width: 761px) and (orientation: landscape)">{% endif %}
     <link rel="stylesheet" href="{% static 'sala/estilo.css' %}"><link rel="stylesheet" href="{% static 'sala/mesas.css' %}"><script src="{% static 'sala/htmx.min.js' %}" defer></script><script src="{% static 'sala/morph.min.js' %}" defer></script><script src="{% static 'sala/comanda.js' %}" defer></script>
   </head>
   <body class="en-{{ seccion }}" hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>

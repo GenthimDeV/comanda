@@ -5,6 +5,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import vm from "node:vm";
 import nunjucks from "nunjucks";
 
 const DEMO = dirname(fileURLToPath(import.meta.url)), SALA = join(DEMO, "../sala"), DIST = join(DEMO, "dist");
@@ -42,7 +43,7 @@ const compiladas = PAGINAS.map((n) => nunjucks.precompileString(n === "base" ? b
 
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST);
-cpSync(join(SALA, "static/sala"), join(DIST, "sala"), { recursive: true });
+cpSync(join(SALA, "static/sala"), join(DIST, "sala"), { recursive: true, filter: (f) => !f.endsWith(".css") });
 cpSync(join(DEMO, "miniatura.jpg"), join(DIST, "miniatura.jpg"));
 
 // En la aplicación la página entera se recarga; aquí se cambia el contenido, y hay que avisar a la barra de la noche.
@@ -51,21 +52,35 @@ if (!FINAL.test(suyo)) throw new Error("Ha cambiado el final de comanda.js: revi
 writeFileSync(join(DIST, "sala/comanda.js"), suyo.replace(FINAL, "  window.vistaNueva = () => { mirando = vistos = null; repasa(); };\n})();"));
 
 const motor = readFileSync(join(dirname(createRequire(import.meta.url).resolve("nunjucks/package.json")), "browser/nunjucks-slim.min.js"), "utf8");
-writeFileSync(join(DIST, "plantillas.js"), `${motor.replace(/\n\/\/# source.*/g, "")}\n${compiladas}\nconst DATOS=${readFileSync(join(DEMO, "datos.json"), "utf8")};`);
-cpSync(join(DEMO, "servidor.js"), join(DIST, "servidor.js"));
+const plantillas = `${motor.replace(/\n\/\/# source.*/g, "")}\n${compiladas}\nconst DATOS=${readFileSync(join(DEMO, "datos.json"), "utf8")};`, servidor = readFileSync(join(DEMO, "servidor.js"), "utf8");
+writeFileSync(join(DIST, "plantillas.js"), plantillas);
+writeFileSync(join(DIST, "servidor.js"), servidor);
 
+// La primera pantalla va ya escrita en el HTML, calculada aquí por el mismo código que luego la repite: con mala conexión se ve la sala mientras baja lo demás.
+const nada = () => {}, body = {}, mundo = { document: { body, addEventListener: nada }, URL, EventTarget, setTimeout: nada, setInterval: nada, scrollTo: nada, history: {}, htmx: { config: {}, process: nada } };
+mundo.window = mundo;
+vm.runInNewContext(`${plantillas}\n${servidor}`, mundo);
+if (!body.innerHTML?.includes('class="sala"')) throw new Error("La primera pantalla ha salido sin la sala: revisa construir.mjs");
+
+// Los estilos van dentro de la página: un viaje menos antes de ver algo.
+const estilos = ["estilo", "mesas"].map((f) => readFileSync(join(SALA, `static/sala/${f}.css`), "utf8")).join("\n").replace(/url\((?!["']?data:)/g, "url(/sala/");
+// Las mismas dos fotos que pide la aplicación en base.html, según la pantalla.
+const fotos = [...readFileSync(join(SALA, "templates/sala/base.html"), "utf8").matchAll(/<link rel="preload" as="image"[^>]*>/g)].map(([l]) => l.replace(/{% static '(.*?)' %}/, "/$1")).join("");
+if (!fotos) throw new Error("base.html ya no pide las fotos de la sala: revisa construir.mjs");
 const scripts = ["sala/htmx.min.js", "sala/morph.min.js", "plantillas.js", "sala/comanda.js", "servidor.js"].map((f) => `<script src="/${f}"></script>`).join("");
 writeFileSync(join(DIST, "index.html"), `<!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.className = "espera"</script>
 <title>${TITULO}</title><meta name="description" content="${TEXTO}"><meta name="theme-color" content="#0b1015">
 <link rel="icon" href="/sala/icono.svg" type="image/svg+xml"><link rel="canonical" href="${WEB}/">
 <meta property="og:type" content="website"><meta property="og:title" content="${TITULO}"><meta property="og:description" content="${TEXTO}">
 <meta property="og:url" content="${WEB}/"><meta property="og:image" content="${WEB}/miniatura.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/sala/letrero.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sala/estilo.css"><link rel="stylesheet" href="/sala/mesas.css">
+${["letrero", "texto"].map((f) => `<link rel="preload" href="/sala/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join("")}
+<style>${estilos}</style>
+${fotos}
 </head>
-<body hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}"><noscript><p>Esta demo necesita JavaScript.</p></noscript>${scripts}</body>
+<body class="${body.className}" hx-ext="morph" hx-swap="morph:{morphStyle:'innerHTML',ignoreActiveValue:true}"><noscript><p>Esta demo necesita JavaScript.</p></noscript>${body.innerHTML}${scripts}</body>
 </html>
 `);
 const guarda = (ruta) => `${ruta}\n  Cache-Control: public, max-age=2592000\n`;

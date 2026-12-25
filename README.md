@@ -70,7 +70,7 @@ pytest
 cd demo && npm install && npm run build   # la deja en demo/dist
 ```
 
-Usa las plantillas, los estilos y el JavaScript de esta aplicación. Lo único distinto es quién contesta: `demo/servidor.js` hace de Django dentro del navegador, con sus mismas reglas escritas aparte. Si cambia una regla en `sala/servicios.py`, hay que cambiarla también ahí. Cloudflare Pages la publica con cada cambio en `main`.
+Usa las plantillas, los estilos y el JavaScript de esta aplicación. Lo único distinto es quién contesta: `demo/servidor.js` hace de Django dentro del navegador, con sus mismas reglas escritas aparte. Si cambia una regla en `sala/servicios.py`, hay que cambiarla también ahí. La primera pantalla se calcula al construirla y va escrita en el HTML, para que con mala conexión la sala se vea enseguida. Cloudflare Pages la publica con cada cambio en `main`.
 
 ### En producción
 

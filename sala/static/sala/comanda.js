@@ -1,6 +1,9 @@
 // Lo único que no hace el servidor: mover la noche con la barra y cerrar el papel sin recargar.
 (() => {
   const $ = (id) => document.getElementById(id), FIN = 300;
+  // La sala se enseña cuando sus dos fotos están enteras (la página las pide con «preload»). Si tardan demasiado, se enseña lo que haya.
+  const fotos = [...document.querySelectorAll('link[as="image"]')].filter((l) => matchMedia(l.media).matches).map((l) => Object.assign(new Image(), { src: l.href }).decode().catch(() => {}));
+  Promise.race([Promise.all(fotos), new Promise((r) => setTimeout(r, 12000))]).then(() => document.documentElement.classList.remove("espera"));
   let vistos = null; // el aviso que se está leyendo, si no es el primero
   let mirando = null; // la hora elegida en la barra, o nada si se mira el presente
   const datos = () => $("datos")?.dataset, bloques = () => JSON.parse(datos().bloques);
@@ -70,6 +73,8 @@
   document.addEventListener("pointerover", dice); document.addEventListener("focusin", dice);
   // Al refrescar no se toca lo que tiene el foco, para no borrar lo que se escribe. En un botón, eso dejaba el texto viejo sobre la acción nueva.
   Idiomorph.defaults.callbacks.beforeNodeMorphed = (viejo, nuevo) => { if (viejo === document.activeElement && viejo.matches("button, a")) viejo.replaceChildren(...nuevo.cloneNode(true).childNodes); };
+  // Nada más cambiar el contenido, antes de que se pinte: si no, en cada refresco se veían todos los avisos a la vez y la sala daba un salto.
+  document.addEventListener("htmx:afterSwap", repasa);
   document.addEventListener("htmx:afterSettle", repasa);
   document.addEventListener("htmx:beforeRequest", (e) => { if (mirando !== null && e.detail.requestConfig.path.includes("escena")) e.preventDefault(); });
   document.addEventListener("htmx:beforeSwap", (e) => { if (e.detail.xhr.status === 403) location.reload(); });

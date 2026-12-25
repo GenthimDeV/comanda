@@ -1,5 +1,5 @@
-@font-face { font-family: Letrero; src: url(letrero.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Texto; src: url(texto.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Letrero; src: url(letrero.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: Texto; src: url(texto.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
 :root { --noche: #0b1015; --papel: #f3ead7; --tinta: #241a13; --sepia: #6d5c4c; --tenue: #b9b4a8; --lumbre: #f3bd6c; --brasa: #c8402c; --raya: rgb(243 234 215 / .14); --lado: clamp(18px, 2.3vw, 32px); }
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
 html { background: var(--noche); scrollbar-color: #3a3f42 var(--noche); }
@@ -48,6 +48,10 @@ footer p { max-width: 62ch; } footer form { display: flex; align-items: baseline
 .luz.si { opacity: 1; }
 .luz::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgb(255 74 40 / .9), rgb(210 40 18 / .7) 60%, transparent); mix-blend-mode: multiply; opacity: 0; transition: opacity .9s; }
 .luz.tarde::after { opacity: 1; }
+/* Mientras bajan las dos fotos de la sala se ve esta miniatura, nunca una foto a trozos. Al llegar, las mesas se encienden. */
+.espera .sala { background-image: url("data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoeABMAPu1mqk8ppaOiKA1RMB2JZwDE2BXz3xlKkLGAAAD+74RHn3HjnE0UBP4XRRt0TL0m8VSqNjeI1811HFUOMQHbVRSm32ppbWCdtUquF3GmGf8XYKrtcYF6RzGN6y9DeTAA") !important; } .espera .luz { opacity: 0 !important; }
+@media (max-width: 760px), (max-width: 1080px) and (orientation: portrait) { .espera .sala { background-image: url("data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAADwBACdASoYACEAPu1sqVAppiOiqqoBMB2JZycAEnQCURiPcy49yMHxEBj2X71CCYAA/tkrfpCZVTct3bmnj8ttjtFf/aQItUliov5RNM2T0v7ECpIXLThzK10l7l6623gZeQPDWkCJNacFKUnUbj9G+qBLxdK9IDIrD/r+vILRkwaKC0AAAA==") !important; } }
+.espera #dice .aviso ~ .aviso { display: none; }
 .mesa { position: absolute; transform: translate(-50%, -50%); z-index: 2; color: var(--papel); text-decoration: none; }
 .mesa::before { content: ""; position: absolute; left: 50%; top: 0; width: var(--w); height: var(--h); transform: translateX(-50%); }
 .mesa .r { position: relative; display: inline-flex; align-items: center; height: 32px; border-radius: 3px; white-space: nowrap; background: rgb(9 13 18 / .78); }
