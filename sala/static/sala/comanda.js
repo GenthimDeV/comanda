@@ -59,6 +59,8 @@
     if (e.target.id !== "t") return;
     const v = +e.target.value;
     if (Math.abs(v - datos().minuto) <= 5) { if (mirando !== null) vuelve(); $("agu").style.left = `${datos().minuto / 3}%`; return; }
+    // El texto de arriba guarda el sitio que tenía: así la sala no sube y baja mientras se arrastra. Al volver, el servidor lo pinta de nuevo.
+    if (mirando === null) { const voz = document.querySelector(".voz"); voz.style.minHeight = `${voz.offsetHeight}px`; }
     mirando = Math.min(v, FIN); $("ahora").hidden = false; $("agu").style.left = `${v / 3}%`; pinta();
   });
   document.addEventListener("change", (e) => e.target.id === "papel" && e.target.form.requestSubmit());
