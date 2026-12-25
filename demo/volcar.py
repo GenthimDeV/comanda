@@ -11,11 +11,12 @@ django.setup()
 from sala.models import *
 from sala.siembra import nuevo_local
 from sala import presenta, papeles
-from sala.reloj import minuto, DIAS, MESES
+from sala.reloj import minuto, fecha, DIAS, MESES
 
 l = nuevo_local()
 a = lambda t: t and round((t - l.creado).total_seconds())
 o = {
+    "fecha": str(fecha(l)),
     "ing": [
         dict(id=i.id, nombre=i.nombre, raciones=i.raciones, minimo=i.minimo, coste=i.coste)
         for i in l.ingredientes.all()

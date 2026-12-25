@@ -68,6 +68,8 @@
   document.addEventListener("keydown", (e) => e.key === "Escape" && document.querySelector(".papelito .cerrar")?.click());
   const dice = (e) => { const n = e.target.closest?.("[data-dice]"); if (n) $("noche-dice").textContent = n.dataset.dice; };
   document.addEventListener("pointerover", dice); document.addEventListener("focusin", dice);
+  // Al refrescar no se toca lo que tiene el foco, para no borrar lo que se escribe. En un botón, eso dejaba el texto viejo sobre la acción nueva.
+  Idiomorph.defaults.callbacks.beforeNodeMorphed = (viejo, nuevo) => { if (viejo === document.activeElement && viejo.matches("button, a")) viejo.replaceChildren(...nuevo.cloneNode(true).childNodes); };
   document.addEventListener("htmx:afterSettle", repasa);
   document.addEventListener("htmx:beforeRequest", (e) => { if (mirando !== null && e.detail.requestConfig.path.includes("escena")) e.preventDefault(); });
   document.addEventListener("htmx:beforeSwap", (e) => { if (e.detail.xhr.status === 403) location.reload(); });

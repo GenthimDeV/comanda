@@ -167,10 +167,11 @@ def carta(local, papel, aviso=""):
 # ── Reservas ──
 
 
-def reservas(local, dia, desde, gente, elegida=0, aviso="", nombre=""):
+def reservas(local, dia, desde, gente, elegida=0, aviso="", nombre="", hecha=None):
     m0, a, b = minuto_actual(local), desde, desde + dura(gente)
     del_dia = _reservas(local, dia)
-    libres = {m.numero for m in mesas_para(local, gente, desde, dia)} if dia or desde >= m0 else set()
+    orden = [m.numero for m in mesas_para(local, gente, desde, dia)] if dia or desde >= m0 else []
+    libres = set(orden)
     ocupan = {r.mesa.numero: r.nombre for r in del_dia if minuto(local, r.desde) - dia * 1440 < b and minuto(local, r.hasta) - dia * 1440 > a}
     mesas = []
     for m in local.mesas.all():
@@ -183,11 +184,17 @@ def reservas(local, dia, desde, gente, elegida=0, aviso="", nombre=""):
         dias.append({"n": d, "nombre": "Hoy" if d == 0 else larga(f).split()[0].capitalize(), "numero": f.day, "activo": d == dia, "cuantas": cuantas[d]})
     horas = [{"minuto": h, "texto": hora(h), "activa": h == desde} for h in range(0, 211, 30) if dia or h >= m0]
     lista = [{"id": r.pk, "hora": hora(minuto(local, r.desde)), "nombre": r.nombre, "personas": r.personas, "mesa": r.mesa.numero, "nota": r.nota} for r in del_dia]
-    n = len(libres)
+    cuando, n = f"{'hoy' if dia == 0 else 'el ' + larga(fecha(local, dia))} a las {hora(desde)}", len(orden)
+    if hecha:
+        frase, detalle = f"Mesa {hecha.mesa.numero} reservada para {hecha.nombre}.", f"{plural(gente, 'persona', 'personas')}, {cuando}."
+    elif n:
+        frase, detalle = f"{plural(n, 'mesa libre', 'mesas libres')} para {gente}.", "Las mesas encendidas están libres."
+    else:
+        frase, detalle = f"No queda mesa para {gente}.", "Prueba a otra hora o con otro día."
     return {
         "mesas": mesas, "dia": dia, "desde": desde, "hora": hora(desde), "gente": gente, "dias": dias, "horas": horas, "personas": list(range(1, 7)), "elegida": elegida if elegida in libres else 0, "aviso": aviso, "nombre": nombre, "lista": lista,
-        "cuando": f"{'hoy' if dia == 0 else 'el ' + larga(fecha(local, dia))} a las {hora(desde)}", "total": plural(sum(r.personas for r in del_dia), "persona", "personas"),
-        "frase": f"{plural(n, 'mesa libre', 'mesas libres')} para {gente}." if n else f"No queda mesa para {gente}.",
+        "cuando": cuando, "total": plural(sum(r.personas for r in del_dia), "persona", "personas"),
+        "frase": frase, "detalle": detalle, "propone": orden[0] if orden and not hecha else 0,
     }
 
 

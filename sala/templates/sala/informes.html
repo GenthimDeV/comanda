@@ -4,7 +4,7 @@
 <section class="voz sin-hora"><div class="dice"><div class="aviso"><h1 class="g">{{ i.frase }}</h1><p class="p">{{ i.detalle }}</p></div></div></section>
 <div class="informes">
   <figure class="noches"><figcaption><h2>Ventas por noche</h2><p class="p" id="noche-dice">Las dos últimas semanas, en claro</p></figcaption><div class="grafica"><div class="eje" aria-hidden="true">{% for k in i.marcas %}<span style="bottom:{{ k.alto }}%">{{ k.texto }}</span>{% endfor %}</div><ol>{% for n in i.noches %}<li class="{% if n.vieja %}vieja{% endif %}" tabindex="0" data-dice="{{ n.fecha }}: {{ n.ventas }}, {{ n.personas }}" aria-label="{{ n.fecha }}: {{ n.ventas }}, {{ n.personas }}"><i style="height:{{ n.alto }}%"></i></li>{% endfor %}</ol></div></figure>
-  <section class="semana"><h2>Una noche cualquiera de cada día</h2><ul>{% for d in i.semana %}<li class="{% if d.floja %}floja{% endif %}"><span>{{ d.dia }}</span><i><u style="width:{{ d.ancho }}%"></u></i><b>{{ d.ventas }}</b></li>{% endfor %}</ul></section>
+  <section class="semana"><h2>Lo que entra cada día</h2><p class="p">La media de las cuatro últimas semanas</p><ul>{% for d in i.semana %}<li class="{% if d.floja %}floja{% endif %}"><span>{{ d.dia }}</span><i><u style="width:{{ d.ancho }}%"></u></i><b>{{ d.ventas }}</b></li>{% endfor %}</ul></section>
   <section class="dejan"><h2>Lo que deja cada plato</h2><p class="p">Lo vendido en dos semanas, menos lo que costaron los ingredientes</p><ul>{% for p in i.platos %}<li><i class="plato {{ p.dibujo }}"></i><span>{{ p.nombre }}<small>{{ p.unidades }} servidos, deja un {{ p.margen }}&nbsp;%</small></span><i class="barra"><u style="width:{{ p.ancho }}%"></u></i><b>{{ p.deja }}</b></li>{% endfor %}</ul></section>
 </div>
 {% endblock %}

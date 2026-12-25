@@ -1,4 +1,5 @@
 {
+ "fecha": "2026-12-24",
  "ing": [
   {
    "id": 148,
@@ -3159,7 +3160,7 @@
  ],
  "informes": {
   "frase": "El lunes es tu noche más floja.",
-  "detalle": "Deja un 53 % menos que el sábado. Dos semanas suman 24414 $, un 8 % más que las dos anteriores.",
+  "detalle": "Deja un 53 % menos que el sábado. Dos semanas suman 24 414 $, un 8 % más que las dos anteriores.",
   "noches": [
    {
     "alto": 45,

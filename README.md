@@ -17,7 +17,7 @@ Forma parte del [portfolio de GenthimDeV](https://gdv-portfolio.pages.dev). La d
 
 - **Sala**: dice en una frase qué corre prisa y ofrece cómo resolverlo. La barra de abajo enseña cómo estaba la sala hace una hora y cómo estará dentro de otra.
 - **Cuenta**: se sienta a la gente, se apuntan platos con notas, se mandan a cocina y se cobra entero o por partes, con tarjeta o efectivo.
-- **Reservas**: se elige día, hora y cuántos son, y se encienden las mesas donde caben. Si una mesa va a tardar en librarse, avisa y propone otra.
+- **Reservas**: se elige día, hora y cuántos son, se encienden las mesas donde caben y propone la más justa. Si una mesa va a tardar en librarse, avisa y propone otra.
 - **Cocina**: las comandas cuelgan por orden de llegada, separadas por partida. La sala puede pedir que una salga antes.
 - **Carta y despensa**: cada comanda gasta ingredientes. Un plato se agota solo cuando no queda con qué hacerlo.
 - **Caja**: el cierre de la noche, con lo que debería haber en el cajón y lo que hay.

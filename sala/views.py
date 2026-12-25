@@ -145,10 +145,10 @@ def en_reserva(request, pk, accion):
 # ── Reservas ──
 
 
-def _reservas(request, datos, aviso="", elegida=None, nombre=""):
+def _reservas(request, datos, aviso="", elegida=None, nombre="", hecha=None):
     dia, gente = _entre(datos.get("dia"), 0, 6, 0), _entre(datos.get("gente"), 1, 6, 2)
     desde = _entre(datos.get("desde"), 0, 210, 180)
-    ctx = {"seccion": "reservas", "r": presenta.reservas(request.local, dia, desde, gente, entero(datos.get("mesa")) if elegida is None else elegida, aviso, nombre)}
+    ctx = {"seccion": "reservas", "r": presenta.reservas(request.local, dia, desde, gente, entero(datos.get("mesa")) if elegida is None else elegida, aviso, nombre, hecha)}
     return render(request, "sala/partes/reservas.html" if parcial(request) else "sala/reservas.html", ctx)
 
 
@@ -163,10 +163,10 @@ def reservas(request):
 def reservar(request):
     d = request.POST
     try:
-        servicios.reservar(request.local, entero(d.get("mesa")), d.get("nombre", ""), entero(d.get("gente")), entero(d.get("desde"), -1), entero(d.get("dia"), -1), d.get("nota", ""))
+        hecha = servicios.reservar(request.local, entero(d.get("mesa")), d.get("nombre", ""), entero(d.get("gente")), entero(d.get("desde"), -1), entero(d.get("dia"), -1), d.get("nota", ""))
     except servicios.NoSePuede as e:
         return _reservas(request, d, str(e), nombre=d.get("nombre", "")[:40])
-    return _reservas(request, d, elegida=0)
+    return _reservas(request, d, elegida=0, hecha=hecha)
 
 
 # ── Cocina, carta, caja e informes ──

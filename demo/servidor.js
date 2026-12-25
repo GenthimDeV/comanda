@@ -19,7 +19,8 @@ const hora = (m) => {
   const t = (((1140 + m) % 1440) + 1440) % 1440;
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 };
-const dinero = (c) => `${Math.floor(c / 100)}${c % 100 ? "," + String(c % 100).padStart(2, "0") : ""}\u00a0$`,
+const miles = (n) => (n < 1e4 ? n : String(n).replace(/\B(?=(\d{3})+$)/g, "\u00a0")),
+  dinero = (c) => `${miles(Math.floor(c / 100))}${c % 100 ? "," + String(c % 100).padStart(2, "0") : ""}\u00a0$`,
   plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
 const P = () => DATOS.papeles[papel],
   puede = (x) => P().puede.includes(x),
@@ -366,7 +367,7 @@ const entre = (v, a, b, d) => {
   const n = Number.parseInt(v);
   return Math.min(b, Math.max(a, Number.isNaN(n) ? d : n));
 };
-function reservas(q, aviso = "", elegida = null, nombre = "") {
+function reservas(q, aviso = "", elegida = null, nombre = "", hecha = null) {
   const dia = entre(q.dia, 0, 6, 0),
     gente = entre(q.gente, 1, 6, 2),
     desde = entre(q.desde, 0, 210, 180),
@@ -375,7 +376,9 @@ function reservas(q, aviso = "", elegida = null, nombre = "") {
     M = m0(),
     el = elegida ?? (+q.mesa || 0),
     hoy = res(dia),
-    lib = new Set(dia || desde >= M ? mesasPara(gente, desde, dia).map((m) => m.numero) : []),
+    orden = dia || desde >= M ? mesasPara(gente, desde, dia).map((m) => m.numero) : [],
+    lib = new Set(orden),
+    cuando = `${dia ? "el " + larga(fecha(dia)) : "hoy"} a las ${hora(desde)}`,
     oc = Object.fromEntries(hoy.filter((r) => r.desde < b && r.hasta > a).map((r) => [r.mesa, r.nombre]));
   return {
     mesas: D.mesas.map((m) => {
@@ -411,13 +414,23 @@ function reservas(q, aviso = "", elegida = null, nombre = "") {
     aviso,
     nombre,
     lista: hoy.map((r) => ({ ...r, hora: hora(r.desde) })),
-    cuando: `${dia ? "el " + larga(fecha(dia)) : "hoy"} a las ${hora(desde)}`,
+    cuando,
     total: plural(
       sum(hoy, (r) => r.personas),
       "persona",
       "personas",
     ),
-    frase: lib.size ? `${plural(lib.size, "mesa libre", "mesas libres")} para ${gente}.` : `No queda mesa para ${gente}.`,
+    frase: hecha
+      ? `Mesa ${hecha.mesa} reservada para ${hecha.nombre}.`
+      : lib.size
+        ? `${plural(lib.size, "mesa libre", "mesas libres")} para ${gente}.`
+        : `No queda mesa para ${gente}.`,
+    detalle: hecha
+      ? `${plural(gente, "persona", "personas")}, ${cuando}.`
+      : lib.size
+        ? "Las mesas encendidas están libres."
+        : "Prueba a otra hora o con otro día.",
+    propone: hecha ? 0 : (orden[0] ?? 0),
   };
 }
 const efectivo = () =>
@@ -555,13 +568,24 @@ const EN_MESA = {
 };
 const env = new nunjucks.Environment(null, { autoescape: true }),
   R = (t, x) => env.render(`sala/${t}.html`, x);
+/** Los informes se volcaron una noche concreta. Se corren semanas enteras para que acaben en la última sin mover los lunes de sitio. */
+function informes() {
+  const d0 = new Date(`${DATOS.fecha}T12:00`),
+    semanas = Math.max(0, Math.floor((fecha(0) - d0) / 6048e5)),
+    noches = DATOS.informes.noches.map((n, i, l) => {
+      const f = new Date(d0);
+      f.setDate(f.getDate() + semanas * 7 + i - l.length);
+      return { ...n, fecha: larga(f) };
+    });
+  return { ...DATOS.informes, noches };
+}
 const PAG = {
   sala: ["sala", (n) => ({ e: escena(+n || 0), m: n ? mesa(n) : null })],
   reservas: ["reservas", (_, q) => ({ r: reservas(q) })],
   cocina: ["cocina", (_, q) => ({ k: cocina(q.partida), cocina_quien: puede("cocinar") })],
   carta: ["carta", () => ({ c: carta() })],
   caja: ["caja", () => ({ j: caja() })],
-  informes: ["informes", () => ({ i: DATOS.informes })],
+  informes: ["informes", () => ({ i: informes() })],
 };
 const cab = () => ({
   papel: P(),
@@ -621,13 +645,14 @@ function sirve(metodo, url, q) {
     );
   } else if (a === "reservas" && !b) html = R("partes/reservas", { r: reservas(Q) });
   else if (a === "reservas" && b === "nueva") {
+    let hecha;
     const e = prueba(() => {
       const n = (Q.nombre ?? "").trim();
       if (n.length < 2) no("Escribe a nombre de quién va.");
       if (!mesasPara(+Q.gente, +Q.desde, +Q.dia).some((m) => m.numero == Q.mesa))
         no(`La mesa ${Q.mesa} no estará libre a las ${hora(+Q.desde)}.`);
       const t = +Q.desde + Q.dia * 1440;
-      D.reservas.push({
+      hecha = {
         id: ++sig,
         mesa: +Q.mesa,
         nombre: n,
@@ -636,10 +661,11 @@ function sirve(metodo, url, q) {
         hasta: t + dura(+Q.gente),
         nota: Q.nota ?? "",
         estado: "pendiente",
-      });
+      };
+      D.reservas.push(hecha);
       apunta(`Reserva de ${n}, ${Q.gente} a las ${hora(+Q.desde)}`);
     });
-    html = R("partes/reservas", { r: e ? reservas(Q, e, null, Q.nombre) : reservas(Q, "", 0) });
+    html = R("partes/reservas", { r: e ? reservas(Q, e, null, Q.nombre) : reservas(Q, "", 0, "", hecha) });
   } else if (a === "reservas") {
     const r = D.reservas.find((r) => r.id == b),
       e = prueba(() => {

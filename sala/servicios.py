@@ -20,6 +20,8 @@ def _apunta(local, texto):
 
 def dinero(c):
     entero, resto = divmod(c, 100)
+    if entero >= 10_000:
+        entero = f"{entero:,}".replace(",", "\u00a0")
     return f"{entero}{f',{resto:02}' if resto else ''}\u00a0$"
 
 

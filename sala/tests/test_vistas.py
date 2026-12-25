@@ -110,6 +110,13 @@ def test_reservar_desde_la_web_y_avisar_si_falta_el_nombre(client):
     assert b"<b>Eva" not in client.get("/reservas/?dia=3&desde=120&gente=4").content
 
 
+def test_reservas_propone_la_mesa_justa_y_dice_cual_ha_quedado(client):
+    client.get("/reservas/")
+    assert "Reservar la mesa 1<" in client.get("/reservas/?dia=6&desde=0&gente=2", headers=HX).content.decode()
+    r = client.post("/reservas/nueva/", {"dia": 6, "desde": 0, "gente": 2, "mesa": 1, "nombre": "Eva"}, headers=HX).content.decode()
+    assert "Mesa 1 reservada para Eva." in r and "Reservar la mesa" not in r
+
+
 def test_pasadas_las_doce_empieza_otra_noche(client):
     from datetime import timedelta
 
